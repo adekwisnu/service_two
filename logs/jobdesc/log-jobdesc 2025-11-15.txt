@@ -1,0 +1,7 @@
+2025-11-15 11:34:52 - Error: jobDescModel / checkOrCreateJobDesc: INSERT has more target columns than expressions
+2025-11-15 11:35:12 - Error: jobDescModel / checkOrCreateJobDesc: INSERT has more target columns than expressions
+2025-11-15 11:41:13 - Error: jobDescModel / checkOrCreateJobDesc: INSERT has more target columns than expressions
+2025-11-15 11:41:14 - Error: jobDescModel / checkOrCreateJobDesc: INSERT has more target columns than expressions
+2025-11-15 11:41:53 - Error: jobDescModel / checkOrCreateJobDesc: INSERT has more target columns than expressions
+2025-11-15 11:42:23 - Error: jobDescModel / checkOrCreateJobDesc: INSERT has more target columns than expressions
+2025-11-15 11:44:29 - Error: jobDescModel / checkOrCreateJobDesc: INSERT has more target columns than expressions

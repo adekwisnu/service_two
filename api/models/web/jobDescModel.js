@@ -139,11 +139,33 @@ async function checkOrCreateJobDesc(data) {
   };
 
   try {
+    // Check if id_jobdesc is provided and not empty
+    if (
+      data["id_jobdesc"] &&
+      data["id_jobdesc"] !== "" &&
+      data["id_jobdesc"] !== null
+    ) {
+      // If id_jobdesc exists, skip checking and return the id_jobdesc
+      result = {
+        status: true,
+        data: {
+          id_jobdesc: data["id_jobdesc"],
+          id_bagian: data["id_bagian"],
+          id_atasan: data["id_atasan"] || 0,
+        },
+        msg: "Using existing Job Description ID.",
+        is_new: false,
+      };
+
+      console.log("Using existing id_jobdesc:", data["id_jobdesc"]);
+      return result;
+    }
     // Check if already exists
     let qCheck = `
             select id_jobdesc from tb_jobdesc 
             where id_bagian = ${data["id_bagian"]}
-                and is_active = '1'
+            and id_atasan = ${data["id_atasan"] || 0}
+            and is_active = '1'
             limit 1
         `;
 
@@ -156,6 +178,7 @@ async function checkOrCreateJobDesc(data) {
         data: {
           id_jobdesc: existing.id_jobdesc,
           id_bagian: data["id_bagian"],
+          id_atasan: data["id_atasan"] || 0,
         },
         msg: "Job Description already exists.",
         is_new: false,
@@ -163,7 +186,7 @@ async function checkOrCreateJobDesc(data) {
     } else {
       // Not exists, insert new
       let qInsert = `
-                insert into tb_jobdesc (id_bagian, id_atasan, level_jabatan, job_desc, cruser)
+                insert into tb_jobdesc (id_bagian, id_atasan, job_desc, cruser)
                 values (
                     ${data["id_bagian"]}, 
                     ${data["id_atasan"] || 0}, 
@@ -174,10 +197,13 @@ async function checkOrCreateJobDesc(data) {
             `;
 
       let inserted = await db.one(qInsert);
-
       result = {
         status: true,
-        data: { id_jobdesc: inserted.id_jobdesc, ...data },
+        data: {
+          id_jobdesc: inserted.id_jobdesc,
+          id_bagian: data["id_bagian"],
+          id_atasan: data["id_atasan"] || 0,
+        },
         msg: "Job Description created successfully.",
         is_new: true,
       };
@@ -186,7 +212,9 @@ async function checkOrCreateJobDesc(data) {
       insertLog(
         "ADD",
         "JOB DESC",
-        `Add Job Desc for id_bagian: ${data["id_bagian"]}`,
+        `Add Job Desc for id_bagian: ${data["id_bagian"]}, id_atasan: ${
+          data["id_atasan"] || 0
+        }`,
         "",
         "",
         data["cruser"]
@@ -202,6 +230,7 @@ async function checkOrCreateJobDesc(data) {
   return result;
 }
 
+// ==================== 1. JOB DESCRIPTION ====================
 exports.addJobDesc = async function (data) {
   let result = {
     status: false,
@@ -511,42 +540,45 @@ exports.deleteLingkupKerja = async function (field_id, cruser) {
 // ==================== 3. HUBUNGAN KERJA ====================
 exports.addHubunganKerja = async function (data) {
   let result = {
-      status: false,
-      data: [],
-      msg: "Unable to add Hubungan Kerja.",
-    },
+    status: false,
+    data: [],
+    msg: "Unable to add Hubungan Kerja.",
+  };
+  let check = await checkOrCreateJobDesc(data);
+  if (check.status) {
     qInsert = `
-            insert into tb_jobdesc_hub_kerja (id_jobdesc, kategori, desc1, desc2, cruser)
-            values (${data["id_jobdesc"]}, '${data["kategori"]}', '${data["desc1"]}', '${data["desc2"]}', '${data["cruser"]}')
-            returning field_id
-        `;
+              insert into tb_jobdesc_hub_kerja (id_jobdesc, kategori, desc1, desc2, cruser)
+              values (${data["id_jobdesc"]}, '${data["kategori"]}', '${data["desc1"]}', '${data["desc2"]}', '${data["cruser"]}')
+              returning field_id
+          `;
 
-  await db
-    .one(qInsert)
-    .then((inserted) => {
-      result = {
-        status: true,
-        data: { field_id: inserted.field_id, ...data },
-        msg: "OK",
-      };
+    await db
+      .one(qInsert)
+      .then((inserted) => {
+        result = {
+          status: true,
+          data: { field_id: inserted.field_id, ...data },
+          msg: "OK",
+        };
 
-      // Log
-      insertLog(
-        "ADD",
-        "HUBUNGAN KERJA",
-        `Add Hubungan Kerja for id_jobdesc: ${data["id_jobdesc"]}`,
-        "",
-        "",
-        data["cruser"]
-      );
-    })
-    .catch((err) => {
-      logger.logJobDesc(
-        `Error: jobDescModel / addHubunganKerja / qInsert: ${qInsert}, err: ${
-          err.message || err
-        }`
-      );
-    });
+        // Log
+        insertLog(
+          "ADD",
+          "HUBUNGAN KERJA",
+          `Add Hubungan Kerja for id_jobdesc: ${data["id_jobdesc"]}`,
+          "",
+          "",
+          data["cruser"]
+        );
+      })
+      .catch((err) => {
+        logger.logJobDesc(
+          `Error: jobDescModel / addHubunganKerja / qInsert: ${qInsert}, err: ${
+            err.message || err
+          }`
+        );
+      });
+  }
 
   return result;
 };
@@ -655,42 +687,45 @@ exports.deleteHubunganKerja = async function (field_id, cruser) {
 // ==================== 4. DIMENSI JABATAN ====================
 exports.addDimensiJabatan = async function (data) {
   let result = {
-      status: false,
-      data: [],
-      msg: "Unable to add Dimensi Jabatan.",
-    },
+    status: false,
+    data: [],
+    msg: "Unable to add Dimensi Jabatan.",
+  };
+  let check = await checkOrCreateJobDesc(data);
+  if (check.status) {
     qInsert = `
             insert into tb_jobdesc_dimensi_jabatan (id_jobdesc, kategori, desc1, desc2, cruser)
             values (${data["id_jobdesc"]}, '${data["kategori"]}', '${data["desc1"]}', '${data["desc2"]}', '${data["cruser"]}')
             returning field_id
         `;
 
-  await db
-    .one(qInsert)
-    .then((inserted) => {
-      result = {
-        status: true,
-        data: { field_id: inserted.field_id, ...data },
-        msg: "OK",
-      };
+    await db
+      .one(qInsert)
+      .then((inserted) => {
+        result = {
+          status: true,
+          data: { field_id: inserted.field_id, ...data },
+          msg: "OK",
+        };
 
-      // Log
-      insertLog(
-        "ADD",
-        "DIMENSI JABATAN",
-        `Add Dimensi Jabatan for id_jobdesc: ${data["id_jobdesc"]}`,
-        "",
-        "",
-        data["cruser"]
-      );
-    })
-    .catch((err) => {
-      logger.logJobDesc(
-        `Error: jobDescModel / addDimensiJabatan / qInsert: ${qInsert}, err: ${
-          err.message || err
-        }`
-      );
-    });
+        // Log
+        insertLog(
+          "ADD",
+          "DIMENSI JABATAN",
+          `Add Dimensi Jabatan for id_jobdesc: ${data["id_jobdesc"]}`,
+          "",
+          "",
+          data["cruser"]
+        );
+      })
+      .catch((err) => {
+        logger.logJobDesc(
+          `Error: jobDescModel / addDimensiJabatan / qInsert: ${qInsert}, err: ${
+            err.message || err
+          }`
+        );
+      });
+  }
 
   return result;
 };
@@ -799,42 +834,45 @@ exports.deleteDimensiJabatan = async function (field_id, cruser) {
 // ==================== 5. TANTANGAN JABATAN ====================
 exports.addTantanganJabatan = async function (data) {
   let result = {
-      status: false,
-      data: [],
-      msg: "Unable to add Tantangan Jabatan.",
-    },
+    status: false,
+    data: [],
+    msg: "Unable to add Tantangan Jabatan.",
+  };
+  let check = await checkOrCreateJobDesc(data);
+  if (check.status) {
     qInsert = `
             insert into tb_jobdesc_tantangan_jabatan (id_jobdesc, desc1, cruser)
             values (${data["id_jobdesc"]}, '${data["desc1"]}', '${data["cruser"]}')
             returning field_id
         `;
 
-  await db
-    .one(qInsert)
-    .then((inserted) => {
-      result = {
-        status: true,
-        data: { field_id: inserted.field_id, ...data },
-        msg: "OK",
-      };
+    await db
+      .one(qInsert)
+      .then((inserted) => {
+        result = {
+          status: true,
+          data: { field_id: inserted.field_id, ...data },
+          msg: "OK",
+        };
 
-      // Log
-      insertLog(
-        "ADD",
-        "TANTANGAN JABATAN",
-        `Add Tantangan Jabatan for id_jobdesc: ${data["id_jobdesc"]}`,
-        "",
-        "",
-        data["cruser"]
-      );
-    })
-    .catch((err) => {
-      logger.logJobDesc(
-        `Error: jobDescModel / addTantanganJabatan / qInsert: ${qInsert}, err: ${
-          err.message || err
-        }`
-      );
-    });
+        // Log
+        insertLog(
+          "ADD",
+          "TANTANGAN JABATAN",
+          `Add Tantangan Jabatan for id_jobdesc: ${data["id_jobdesc"]}`,
+          "",
+          "",
+          data["cruser"]
+        );
+      })
+      .catch((err) => {
+        logger.logJobDesc(
+          `Error: jobDescModel / addTantanganJabatan / qInsert: ${qInsert}, err: ${
+            err.message || err
+          }`
+        );
+      });
+  }
 
   return result;
 };
@@ -939,39 +977,42 @@ exports.deleteTantanganJabatan = async function (field_id, cruser) {
 
 // ==================== 6. LOKASI KERJA ====================
 exports.addLokasiKerja = async function (data) {
-  let result = { status: false, data: [], msg: "Unable to add Lokasi Kerja." },
+  let result = { status: false, data: [], msg: "Unable to add Lokasi Kerja." };
+  let check = await checkOrCreateJobDesc(data);
+  if (check.status) {
     qInsert = `
             insert into tb_jobdesc_lokasi_kerja (id_jobdesc, kategori, desc1, cruser)
             values (${data["id_jobdesc"]}, '${data["kategori"]}', '${data["desc1"]}', '${data["cruser"]}')
             returning field_id
         `;
 
-  await db
-    .one(qInsert)
-    .then((inserted) => {
-      result = {
-        status: true,
-        data: { field_id: inserted.field_id, ...data },
-        msg: "OK",
-      };
+    await db
+      .one(qInsert)
+      .then((inserted) => {
+        result = {
+          status: true,
+          data: { field_id: inserted.field_id, ...data },
+          msg: "OK",
+        };
 
-      // Log
-      insertLog(
-        "ADD",
-        "LOKASI KERJA",
-        `Add Lokasi Kerja for id_jobdesc: ${data["id_jobdesc"]}`,
-        "",
-        "",
-        data["cruser"]
-      );
-    })
-    .catch((err) => {
-      logger.logJobDesc(
-        `Error: jobDescModel / addLokasiKerja / qInsert: ${qInsert}, err: ${
-          err.message || err
-        }`
-      );
-    });
+        // Log
+        insertLog(
+          "ADD",
+          "LOKASI KERJA",
+          `Add Lokasi Kerja for id_jobdesc: ${data["id_jobdesc"]}`,
+          "",
+          "",
+          data["cruser"]
+        );
+      })
+      .catch((err) => {
+        logger.logJobDesc(
+          `Error: jobDescModel / addLokasiKerja / qInsert: ${qInsert}, err: ${
+            err.message || err
+          }`
+        );
+      });
+  }
 
   return result;
 };
@@ -1078,39 +1119,42 @@ exports.deleteLokasiKerja = async function (field_id, cruser) {
 
 // ==================== 7. ALAT KERJA ====================
 exports.addAlatKerja = async function (data) {
-  let result = { status: false, data: [], msg: "Unable to add Alat Kerja." },
+  let result = { status: false, data: [], msg: "Unable to add Alat Kerja." };
+  let check = await checkOrCreateJobDesc(data);
+  if (check.status) {
     qInsert = `
             insert into tb_jobdesc_alat_kerja (id_jobdesc, desc1, cruser)
             values (${data["id_jobdesc"]}, '${data["desc1"]}', '${data["cruser"]}')
             returning field_id
         `;
 
-  await db
-    .one(qInsert)
-    .then((inserted) => {
-      result = {
-        status: true,
-        data: { field_id: inserted.field_id, ...data },
-        msg: "OK",
-      };
+    await db
+      .one(qInsert)
+      .then((inserted) => {
+        result = {
+          status: true,
+          data: { field_id: inserted.field_id, ...data },
+          msg: "OK",
+        };
 
-      // Log
-      insertLog(
-        "ADD",
-        "ALAT KERJA",
-        `Add Alat Kerja for id_jobdesc: ${data["id_jobdesc"]}`,
-        "",
-        "",
-        data["cruser"]
-      );
-    })
-    .catch((err) => {
-      logger.logJobDesc(
-        `Error: jobDescModel / addAlatKerja / qInsert: ${qInsert}, err: ${
-          err.message || err
-        }`
-      );
-    });
+        // Log
+        insertLog(
+          "ADD",
+          "ALAT KERJA",
+          `Add Alat Kerja for id_jobdesc: ${data["id_jobdesc"]}`,
+          "",
+          "",
+          data["cruser"]
+        );
+      })
+      .catch((err) => {
+        logger.logJobDesc(
+          `Error: jobDescModel / addAlatKerja / qInsert: ${qInsert}, err: ${
+            err.message || err
+          }`
+        );
+      });
+  }
 
   return result;
 };
@@ -1208,42 +1252,45 @@ exports.deleteAlatKerja = async function (field_id, cruser) {
 // ==================== 8. KUALIFIKASI JABATAN ====================
 exports.addKualifikasiJabatan = async function (data) {
   let result = {
-      status: false,
-      data: [],
-      msg: "Unable to add Kualifikasi Jabatan.",
-    },
+    status: false,
+    data: [],
+    msg: "Unable to add Kualifikasi Jabatan.",
+  };
+  let check = await checkOrCreateJobDesc(data);
+  if (check.status) {
     qInsert = `
             insert into tb_jobdesc_kualifikasi_jabatan (id_jobdesc, kategori, desc1, desc2, cruser)
             values (${data["id_jobdesc"]}, '${data["kategori"]}', '${data["desc1"]}', '${data["desc2"]}', '${data["cruser"]}')
             returning field_id
         `;
 
-  await db
-    .one(qInsert)
-    .then((inserted) => {
-      result = {
-        status: true,
-        data: { field_id: inserted.field_id, ...data },
-        msg: "OK",
-      };
+    await db
+      .one(qInsert)
+      .then((inserted) => {
+        result = {
+          status: true,
+          data: { field_id: inserted.field_id, ...data },
+          msg: "OK",
+        };
 
-      // Log
-      insertLog(
-        "ADD",
-        "KUALIFIKASI JABATAN",
-        `Add Kualifikasi Jabatan for id_jobdesc: ${data["id_jobdesc"]}`,
-        "",
-        "",
-        data["cruser"]
-      );
-    })
-    .catch((err) => {
-      logger.logJobDesc(
-        `Error: jobDescModel / addKualifikasiJabatan / qInsert: ${qInsert}, err: ${
-          err.message || err
-        }`
-      );
-    });
+        // Log
+        insertLog(
+          "ADD",
+          "KUALIFIKASI JABATAN",
+          `Add Kualifikasi Jabatan for id_jobdesc: ${data["id_jobdesc"]}`,
+          "",
+          "",
+          data["cruser"]
+        );
+      })
+      .catch((err) => {
+        logger.logJobDesc(
+          `Error: jobDescModel / addKualifikasiJabatan / qInsert: ${qInsert}, err: ${
+            err.message || err
+          }`
+        );
+      });
+  }
 
   return result;
 };
@@ -1352,54 +1399,57 @@ exports.deleteKualifikasiJabatan = async function (field_id, cruser) {
 // ==================== 9. MASTER LEVEL KOMPETENSI ====================
 exports.addLevelKompetensi = async function (data) {
   let result = {
-      status: false,
-      data: [],
-      msg: "Unable to add Level Kompetensi.",
-    },
-    qCheck = `
+    status: false,
+    data: [],
+    msg: "Unable to add Level Kompetensi.",
+  };
+  let check = await checkOrCreateJobDesc(data);
+  if (check.status) {
+    (qCheck = `
             select 1 from m_jobdesc_level_kompetensi 
             where level_kompetensi = '${data["level_kompetensi"]}'
             limit 1
-        `,
-    qExist = await db.oneOrNone(qCheck);
+        `),
+      (qExist = await db.oneOrNone(qCheck));
 
-  if (qExist != null) {
-    result.msg = "Level Kompetensi already exists.";
-    return result;
-  }
+    if (qExist != null) {
+      result.msg = "Level Kompetensi already exists.";
+      return result;
+    }
 
-  let qInsert = `
+    let qInsert = `
         insert into m_jobdesc_level_kompetensi (level_kompetensi, nama_level, keterangan, cruser)
         values ('${data["level_kompetensi"]}', '${data["nama_level"]}', '${data["keterangan"]}', '${data["cruser"]}')
         returning field_id
     `;
 
-  await db
-    .one(qInsert)
-    .then((inserted) => {
-      result = {
-        status: true,
-        data: { field_id: inserted.field_id, ...data },
-        msg: "OK",
-      };
+    await db
+      .one(qInsert)
+      .then((inserted) => {
+        result = {
+          status: true,
+          data: { field_id: inserted.field_id, ...data },
+          msg: "OK",
+        };
 
-      // Log
-      insertLog(
-        "ADD",
-        "MASTER LEVEL KOMPETENSI",
-        `Add Level Kompetensi: ${data["level_kompetensi"]}`,
-        "",
-        "",
-        data["cruser"]
-      );
-    })
-    .catch((err) => {
-      logger.logJobDesc(
-        `Error: jobDescModel / addLevelKompetensi / qInsert: ${qInsert}, err: ${
-          err.message || err
-        }`
-      );
-    });
+        // Log
+        insertLog(
+          "ADD",
+          "MASTER LEVEL KOMPETENSI",
+          `Add Level Kompetensi: ${data["level_kompetensi"]}`,
+          "",
+          "",
+          data["cruser"]
+        );
+      })
+      .catch((err) => {
+        logger.logJobDesc(
+          `Error: jobDescModel / addLevelKompetensi / qInsert: ${qInsert}, err: ${
+            err.message || err
+          }`
+        );
+      });
+  }
 
   return result;
 };
