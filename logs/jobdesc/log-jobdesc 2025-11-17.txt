@@ -1,0 +1,146 @@
+2025-11-17 21:02:38 - Error: jobDescModel / getJobTitle / qJobTitle: 
+            select distinct
+                bg.id_bagian,
+                bg.nama_bagian,
+                bg.dept_name as nama_departemen
+            from tb_bagian bg
+            inner join vw_seaman_rank sr on sr.id_bagian = bg.id_bagian and sr.status = 'SIGN ON'
+            where 
+                bg.aktif = 1
+                and length(bg.dept_name) > 1 
+            order by 
+                bg.dept_name,
+                bg.nama_bagian
+        , err: relation "tb_bagian" does not exist
+2025-11-17 21:02:39 - Error: jobDescModel / getJobTitle / qJobTitle: 
+            select distinct
+                bg.id_bagian,
+                bg.nama_bagian,
+                bg.dept_name as nama_departemen
+            from tb_bagian bg
+            inner join vw_seaman_rank sr on sr.id_bagian = bg.id_bagian and sr.status = 'SIGN ON'
+            where 
+                bg.aktif = 1
+                and length(bg.dept_name) > 1 
+            order by 
+                bg.dept_name,
+                bg.nama_bagian
+        , err: relation "tb_bagian" does not exist
+2025-11-17 21:11:21 - Error: jobDescModel / getJobTitle / qJobTitle: 
+            select distinct
+                bg.id_bagian,
+                bg.nama_bagian,
+                bg.dept_name as nama_departemen
+            from tb_bagian bg
+            inner join vw_seaman_rank sr on sr.id_bagian = bg.id_bagian and sr.status = 'SIGN ON'
+            where 
+                bg.aktif = 1
+                and length(bg.dept_name) > 1 
+            order by 
+                bg.dept_name,
+                bg.nama_bagian
+        , err: relation "tb_bagian" does not exist
+2025-11-17 21:11:22 - Error: jobDescModel / getJobTitle / qJobTitle: 
+            select distinct
+                bg.id_bagian,
+                bg.nama_bagian,
+                bg.dept_name as nama_departemen
+            from tb_bagian bg
+            inner join vw_seaman_rank sr on sr.id_bagian = bg.id_bagian and sr.status = 'SIGN ON'
+            where 
+                bg.aktif = 1
+                and length(bg.dept_name) > 1 
+            order by 
+                bg.dept_name,
+                bg.nama_bagian
+        , err: relation "tb_bagian" does not exist
+2025-11-17 21:11:26 - Error: jobDescModel / getJobTitle / qJobTitle: 
+            select distinct
+                bg.id_bagian,
+                bg.nama_bagian,
+                bg.dept_name as nama_departemen
+            from tb_bagian bg
+            inner join vw_seaman_rank sr on sr.id_bagian = bg.id_bagian and sr.status = 'SIGN ON'
+            where 
+                bg.aktif = 1
+                and length(bg.dept_name) > 1 
+            order by 
+                bg.dept_name,
+                bg.nama_bagian
+        , err: relation "tb_bagian" does not exist
+2025-11-17 21:11:26 - Error: jobDescModel / getJobTitle / qJobTitle: 
+            select distinct
+                bg.id_bagian,
+                bg.nama_bagian,
+                bg.dept_name as nama_departemen
+            from tb_bagian bg
+            inner join vw_seaman_rank sr on sr.id_bagian = bg.id_bagian and sr.status = 'SIGN ON'
+            where 
+                bg.aktif = 1
+                and length(bg.dept_name) > 1 
+            order by 
+                bg.dept_name,
+                bg.nama_bagian
+        , err: relation "tb_bagian" does not exist
+2025-11-17 21:11:35 - Error: jobDescModel / getJobTitle / qJobTitle: 
+            select distinct
+                bg.id_bagian,
+                bg.nama_bagian,
+                bg.dept_name as nama_departemen
+            from tb_bagian bg
+            inner join vw_seaman_rank sr on sr.id_bagian = bg.id_bagian and sr.status = 'SIGN ON'
+            where 
+                bg.aktif = 1
+                and length(bg.dept_name) > 1 
+            order by 
+                bg.dept_name,
+                bg.nama_bagian
+        , err: relation "tb_bagian" does not exist
+2025-11-17 21:11:35 - Error: jobDescModel / getJobTitle / qJobTitle: 
+            select distinct
+                bg.id_bagian,
+                bg.nama_bagian,
+                bg.dept_name as nama_departemen
+            from tb_bagian bg
+            inner join vw_seaman_rank sr on sr.id_bagian = bg.id_bagian and sr.status = 'SIGN ON'
+            where 
+                bg.aktif = 1
+                and length(bg.dept_name) > 1 
+            order by 
+                bg.dept_name,
+                bg.nama_bagian
+        , err: relation "tb_bagian" does not exist
+2025-11-17 21:55:09 - Error: jobDescModel / addLingkupKerja / qInsert: 
+            insert into tb_jobdesc_lingkup_kerja (id_jobdesc, kategori, desc1, desc2, desc3, cruser)
+            values (7, 'Divisi', '<p>loha loha</p>', '<p>loha</p>', '33', '')
+        , err: Cannot read properties of null (reading 'field_id')
+2025-11-17 21:56:50 - Error: jobDescModel / addLingkupKerja / qInsert: 
+            insert into tb_jobdesc_lingkup_kerja (id_jobdesc, kategori, desc1, desc2, desc3, cruser)
+            values (7, 'Divisi', '<p>adek</p>', '<p>wisnu</p>', '33', '')
+        , err: Cannot read properties of null (reading 'field_id')
+2025-11-17 21:58:16 - Error: jobDescModel / addLingkupKerja / qInsert: 
+            insert into tb_jobdesc_lingkup_kerja (id_jobdesc, kategori, desc1, desc2, desc3, cruser)
+            values (9, 'Divisi', '<p>wisnu</p>', '<p>adek</p>', '22', '')
+        , err: Cannot read properties of null (reading 'field_id')
+2025-11-17 22:28:35 - Error: jobDescModel / getLingkupKerja / qSelect: 
+            select * from tb_jobdesc_lingkup_kerja
+            where id_jobdesc = 5
+            order by field_id
+        , err: connect ETIMEDOUT 192.168.7.110:5432
+2025-11-17 22:29:03 - Error: jobDescModel / getLingkupKerja / qSelect: 
+            select * from tb_jobdesc_lingkup_kerja
+            where id_jobdesc = 1
+            order by field_id
+        , err: connect ETIMEDOUT 192.168.7.110:5432
+2025-11-17 22:35:32 - Error: jobDescModel / checkOrCreateJobDesc: connect ETIMEDOUT 192.168.7.110:5432
+2025-11-17 22:35:53 - Error: jobDescModel / checkOrCreateJobDesc: connect ETIMEDOUT 192.168.7.110:5432
+2025-11-17 22:36:15 - Error: jobDescModel / checkOrCreateJobDesc: connect ETIMEDOUT 192.168.7.110:5432
+2025-11-17 22:36:36 - Error: jobDescModel / checkOrCreateJobDesc: connect ETIMEDOUT 192.168.7.110:5432
+2025-11-17 22:36:57 - Error: jobDescModel / checkOrCreateJobDesc: connect ETIMEDOUT 192.168.7.110:5432
+2025-11-17 22:38:24 - Error: jobDescModel / checkOrCreateJobDesc: connect ETIMEDOUT 192.168.7.110:5432
+2025-11-17 22:39:05 - Error: jobDescModel / checkOrCreateJobDesc: connect ETIMEDOUT 192.168.7.110:5432
+2025-11-17 22:41:20 - Error: jobDescModel / checkOrCreateJobDesc: connect ETIMEDOUT 192.168.7.110:5432
+2025-11-17 22:41:42 - Error: jobDescModel / checkOrCreateJobDesc: connect ETIMEDOUT 192.168.7.110:5432
+2025-11-17 22:42:03 - Error: jobDescModel / checkOrCreateJobDesc: connect ETIMEDOUT 192.168.7.110:5432
+2025-11-17 22:42:24 - Error: jobDescModel / checkOrCreateJobDesc: connect ETIMEDOUT 192.168.7.110:5432
+2025-11-17 22:45:08 - Error: jobDescModel / checkOrCreateJobDesc: connect ETIMEDOUT 192.168.7.110:5432

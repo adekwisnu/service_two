@@ -1,0 +1,304 @@
+2025-11-18 10:13:16 - Error: jobDescModel / checkOrCreateJobDesc: column "undefined" does not exist
+2025-11-18 10:13:29 - Error: jobDescModel / checkOrCreateJobDesc: column "undefined" does not exist
+2025-11-18 11:17:26 - Error: jobDescModel / addLingkupKerja / qInsert: 
+            insert into tb_jobdesc_lingkup_kerja (id_jobdesc, kategori, desc1, desc2, desc3, cruser)
+            values (17, 'Divisi', '<p>aaaa</p>', '<p>aaa</p>', '1', '')
+        , err: Cannot read properties of null (reading 'field_id')
+2025-11-18 11:39:43 - Error: jobDescModel / addJobDesc / qJob: 
+              update tb_jobdesc set id_bagian = 1135, id_atasan = , job_desc = '<p>check username anda ada</p>', cruser = 'ADEK WISNU WINATA'
+              where id_jobdesc = 19
+          , err: syntax error at or near ","
+2025-11-18 14:29:42 - Error: jobDescModel / getLingkupKerja / qSelect: 
+            select * from tb_jobdesc_lingkup_kerja
+            where id_jobdesc = undefined
+            order by field_id
+        , err: column "undefined" does not exist
+2025-11-18 14:35:34 - Error: jobDescModel / getLingkupKerja / qSelect: 
+            select * from tb_jobdesc_lingkup_kerja
+            where id_jobdesc = undefined
+            order by field_id
+        , err: column "undefined" does not exist
+2025-11-18 14:49:33 - Error: jobDescModel / getLingkupKerja / qSelect: 
+            select * from tb_jobdesc_lingkup_kerja
+            where id_jobdesc = undefined
+            order by field_id
+        , err: column "undefined" does not exist
+2025-11-18 14:56:20 - Error: jobDescModel / getLingkupKerja / qSelect: 
+            select * from tb_jobdesc_lingkup_kerja
+            where id_jobdesc = undefined
+            order by field_id
+        , err: column "undefined" does not exist
+2025-11-18 15:01:58 - Error: jobDescModel / getLingkupKerja / qSelect: 
+            select * from tb_jobdesc_lingkup_kerja
+            where id_jobdesc = undefined
+            order by field_id
+        , err: column "undefined" does not exist
+2025-11-18 15:17:59 - Error: jobDescModel / addJobDesc / qJob: 
+              update tb_jobdesc set id_bagian = 1766, id_atasan = , job_desc = '<p>ini percobaan</p>', cruser = 'ADEK WISNU WINATA'
+              where id_jobdesc = 17
+          , err: syntax error at or near ","
+2025-11-18 15:18:43 - Error: jobDescModel / addJobDesc / qJob: 
+              update tb_jobdesc set id_bagian = 1766, id_atasan = , job_desc = '<p>ini percobaan anda</p>', cruser = 'ADEK WISNU WINATA'
+              where id_jobdesc = 17
+          , err: syntax error at or near ","
+2025-11-18 15:23:51 - Error: jobDescModel / addJobDesc / qJob: 
+              update tb_jobdesc set id_bagian = 1766, id_atasan = , job_desc = '<p>ini percobaan anda aa</p>', cruser = 'ADEK WISNU WINATA'
+              where id_jobdesc = 17
+          , err: syntax error at or near ","
+2025-11-18 15:25:38 - Error: jobDescModel / addJobDesc / qJob: 
+              update tb_jobdesc set id_bagian = 1766, id_atasan = , job_desc = '<p>ini percobaan anda aa</p>', cruser = 'ADEK WISNU WINATA'
+              where id_jobdesc = 17
+          , err: syntax error at or near ","
+2025-11-18 15:32:53 - Error: jobDescModel / addHubunganKerja / qInsert: 
+              insert into tb_jobdesc_hub_kerja (id_jobdesc, kategori, desc1, desc2, cruser)
+              values (, 'Dalam Perusahaan', 'dalam', 'ini dalam', '')
+              returning field_id
+          , err: syntax error at or near ","
+2025-11-18 15:43:09 - Error: jobDescModel / addHubunganKerja / qInsert: 
+              insert into tb_jobdesc_hub_kerja (id_jobdesc, kategori, desc1, desc2, cruser)
+              values ('', 'Dalam Perusahaan', 'ehehehe', 'ehehe', '')
+              returning field_id
+          , err: invalid input syntax for type integer: ""
+2025-11-18 16:03:03 - Error: jobDescModel / addDimensiJabatan / qInsert: 
+            insert into tb_jobdesc_dimensi_jabatan (id_jobdesc, kategori, desc1, desc2, cruser)
+            values (, 'Financial', 'ini Financial', '', '')
+            returning field_id
+        , err: syntax error at or near ","
+2025-11-18 16:41:08 - Error: jobDescModel / getLingkupKerja / qSelect: 
+    select * from tb_jobdesc_lingkup_kerja
+    where id_jobdesc = undefined 
+    and kategori = 'Divisi'
+    order by field_id
+  , err: column "undefined" does not exist
+2025-11-18 16:41:42 - Error: jobDescModel / getLingkupKerja / qSelect: 
+    select * from tb_jobdesc_lingkup_kerja
+    where id_jobdesc = undefined 
+    and kategori = 'Divisi'
+    order by field_id
+  , err: column "undefined" does not exist
+2025-11-18 18:37:04 - Error: jobDescModel / getLingkupKerja / qSelect: 
+    select * from tb_jobdesc_lingkup_kerja
+    where id_jobdesc = 1766 
+    and kategori = 'Divisi'
+    order by field_id
+  , err: connect ETIMEDOUT 192.168.7.110:5432
+2025-11-18 18:37:30 - Error: jobDescModel / getLingkupKerja / qSelect: 
+    select * from tb_jobdesc_lingkup_kerja
+    where id_jobdesc = 1766 
+    and kategori = 'Divisi'
+    order by field_id
+  , err: connect ETIMEDOUT 192.168.7.110:5432
+2025-11-18 18:37:51 - Error: jobDescModel / getLingkupKerja / qSelect: 
+    select * from tb_jobdesc_lingkup_kerja
+    where id_jobdesc = 1135 
+    and kategori = 'Divisi'
+    order by field_id
+  , err: connect ETIMEDOUT 192.168.7.110:5432
+2025-11-18 18:38:23 - Error: jobDescModel / getLingkupKerja / qSelect: 
+    select * from tb_jobdesc_lingkup_kerja
+    where id_jobdesc = 1135 
+    and kategori = 'Divisi'
+    order by field_id
+  , err: connect ETIMEDOUT 192.168.7.110:5432
+2025-11-18 18:38:44 - Error: jobDescModel / getLingkupKerja / qSelect: 
+    select * from tb_jobdesc_lingkup_kerja
+    where id_jobdesc = 1766 
+    and kategori = 'Divisi'
+    order by field_id
+  , err: connect ETIMEDOUT 192.168.7.110:5432
+2025-11-18 18:40:10 - Error: jobDescModel / getJobTitle / qJobTitle: 
+            select distinct
+                bg.id_bagian,
+                bg.nama_bagian,
+                bg.dept_name as nama_departemen
+            from tb_bagian bg
+            inner join vw_seaman_rank sr on sr.id_bagian = bg.id_bagian and sr.status = 'SIGN ON'
+            where 
+                bg.aktif = 1
+                and length(bg.dept_name) > 1 
+            order by 
+                bg.dept_name,
+                bg.nama_bagian
+        , err: connect ETIMEDOUT 192.168.7.110:5432
+2025-11-18 18:40:32 - Error: jobDescModel / getJobTitle / qJobTitle: 
+            select distinct
+                bg.id_bagian,
+                bg.nama_bagian,
+                bg.dept_name as nama_departemen
+            from tb_bagian bg
+            inner join vw_seaman_rank sr on sr.id_bagian = bg.id_bagian and sr.status = 'SIGN ON'
+            where 
+                bg.aktif = 1
+                and length(bg.dept_name) > 1 
+            order by 
+                bg.dept_name,
+                bg.nama_bagian
+        , err: connect ETIMEDOUT 192.168.7.110:5432
+2025-11-18 18:41:29 - Error: jobDescModel / getJobTitle / qJobTitle: 
+            select distinct
+                bg.id_bagian,
+                bg.nama_bagian,
+                bg.dept_name as nama_departemen
+            from tb_bagian bg
+            inner join vw_seaman_rank sr on sr.id_bagian = bg.id_bagian and sr.status = 'SIGN ON'
+            where 
+                bg.aktif = 1
+                and length(bg.dept_name) > 1 
+            order by 
+                bg.dept_name,
+                bg.nama_bagian
+        , err: connect ETIMEDOUT 192.168.7.110:5432
+2025-11-18 18:41:39 - Error: jobDescModel / getJobTitle / qJobTitle: 
+            select distinct
+                bg.id_bagian,
+                bg.nama_bagian,
+                bg.dept_name as nama_departemen
+            from tb_bagian bg
+            inner join vw_seaman_rank sr on sr.id_bagian = bg.id_bagian and sr.status = 'SIGN ON'
+            where 
+                bg.aktif = 1
+                and length(bg.dept_name) > 1 
+            order by 
+                bg.dept_name,
+                bg.nama_bagian
+        , err: connect ETIMEDOUT 192.168.7.110:5432
+2025-11-18 18:41:48 - Error: jobDescModel / getJobTitle / qJobTitle: 
+            select distinct
+                bg.id_bagian,
+                bg.nama_bagian,
+                bg.dept_name as nama_departemen
+            from tb_bagian bg
+            inner join vw_seaman_rank sr on sr.id_bagian = bg.id_bagian and sr.status = 'SIGN ON'
+            where 
+                bg.aktif = 1
+                and length(bg.dept_name) > 1 
+            order by 
+                bg.dept_name,
+                bg.nama_bagian
+        , err: connect ECONNABORTED 192.168.7.110:5432
+2025-11-18 18:42:22 - Error: jobDescModel / getJobTitle / qJobTitle: 
+            select distinct
+                bg.id_bagian,
+                bg.nama_bagian,
+                bg.dept_name as nama_departemen
+            from tb_bagian bg
+            inner join vw_seaman_rank sr on sr.id_bagian = bg.id_bagian and sr.status = 'SIGN ON'
+            where 
+                bg.aktif = 1
+                and length(bg.dept_name) > 1 
+            order by 
+                bg.dept_name,
+                bg.nama_bagian
+        , err: read ECONNRESET
+2025-11-18 18:42:22 - Error: jobDescModel / getJobTitle / qJobTitle: 
+            select distinct
+                bg.id_bagian,
+                bg.nama_bagian,
+                bg.dept_name as nama_departemen
+            from tb_bagian bg
+            inner join vw_seaman_rank sr on sr.id_bagian = bg.id_bagian and sr.status = 'SIGN ON'
+            where 
+                bg.aktif = 1
+                and length(bg.dept_name) > 1 
+            order by 
+                bg.dept_name,
+                bg.nama_bagian
+        , err: connect ENETUNREACH 192.168.7.110:5432
+2025-11-18 18:42:27 - Error: jobDescModel / getJobTitle / qJobTitle: 
+            select distinct
+                bg.id_bagian,
+                bg.nama_bagian,
+                bg.dept_name as nama_departemen
+            from tb_bagian bg
+            inner join vw_seaman_rank sr on sr.id_bagian = bg.id_bagian and sr.status = 'SIGN ON'
+            where 
+                bg.aktif = 1
+                and length(bg.dept_name) > 1 
+            order by 
+                bg.dept_name,
+                bg.nama_bagian
+        , err: connect ENETUNREACH 192.168.7.110:5432
+2025-11-18 18:45:11 - Error: jobDescModel / getJobTitle / qJobTitle: 
+            select distinct
+                bg.id_bagian,
+                bg.nama_bagian,
+                bg.dept_name as nama_departemen
+            from tb_bagian bg
+            inner join vw_seaman_rank sr on sr.id_bagian = bg.id_bagian and sr.status = 'SIGN ON'
+            where 
+                bg.aktif = 1
+                and length(bg.dept_name) > 1 
+            order by 
+                bg.dept_name,
+                bg.nama_bagian
+        , err: relation "tb_bagian" does not exist
+2025-11-18 18:45:12 - Error: jobDescModel / getJobTitle / qJobTitle: 
+            select distinct
+                bg.id_bagian,
+                bg.nama_bagian,
+                bg.dept_name as nama_departemen
+            from tb_bagian bg
+            inner join vw_seaman_rank sr on sr.id_bagian = bg.id_bagian and sr.status = 'SIGN ON'
+            where 
+                bg.aktif = 1
+                and length(bg.dept_name) > 1 
+            order by 
+                bg.dept_name,
+                bg.nama_bagian
+        , err: relation "tb_bagian" does not exist
+2025-11-18 18:49:25 - Error: jobDescModel / getJobTitle / qJobTitle: 
+            select distinct
+                bg.id_bagian,
+                bg.nama_bagian,
+                bg.dept_name as nama_departemen
+            from tb_bagian bg
+            inner join vw_seaman_rank sr on sr.id_bagian = bg.id_bagian and sr.status = 'SIGN ON'
+            where 
+                bg.aktif = 1
+                and length(bg.dept_name) > 1 
+            order by 
+                bg.dept_name,
+                bg.nama_bagian
+        , err: relation "tb_bagian" does not exist
+2025-11-18 18:49:26 - Error: jobDescModel / getJobTitle / qJobTitle: 
+            select distinct
+                bg.id_bagian,
+                bg.nama_bagian,
+                bg.dept_name as nama_departemen
+            from tb_bagian bg
+            inner join vw_seaman_rank sr on sr.id_bagian = bg.id_bagian and sr.status = 'SIGN ON'
+            where 
+                bg.aktif = 1
+                and length(bg.dept_name) > 1 
+            order by 
+                bg.dept_name,
+                bg.nama_bagian
+        , err: relation "tb_bagian" does not exist
+2025-11-18 18:57:29 - Error: jobDescModel / getJobTitle / qJobTitle: 
+            select distinct
+                bg.id_bagian,
+                bg.nama_bagian,
+                bg.dept_name as nama_departemen
+            from tb_bagian bg
+            inner join vw_seaman_rank sr on sr.id_bagian = bg.id_bagian and sr.status = 'SIGN ON'
+            where 
+                bg.aktif = 1
+                and length(bg.dept_name) > 1 
+            order by 
+                bg.dept_name,
+                bg.nama_bagian
+        , err: relation "vw_seaman_rank" does not exist
+2025-11-18 18:57:30 - Error: jobDescModel / getJobTitle / qJobTitle: 
+            select distinct
+                bg.id_bagian,
+                bg.nama_bagian,
+                bg.dept_name as nama_departemen
+            from tb_bagian bg
+            inner join vw_seaman_rank sr on sr.id_bagian = bg.id_bagian and sr.status = 'SIGN ON'
+            where 
+                bg.aktif = 1
+                and length(bg.dept_name) > 1 
+            order by 
+                bg.dept_name,
+                bg.nama_bagian
+        , err: relation "vw_seaman_rank" does not exist

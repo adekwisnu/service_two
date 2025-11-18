@@ -241,12 +241,12 @@ exports.addJobDesc = async function (data) {
   let check = await checkOrCreateJobDesc(data);
   if (check.status) {
     let qJob = `
-              update tb_jobdesc set id_bagian = ${data["id_bagian"]}, id_atasan = ${data["id_atasan"]}, job_desc = '${data["job_desc"]}', cruser = '${data["cruser"]}'
+              update tb_jobdesc set id_bagian = ${data["id_bagian"]}, job_desc = '${data["job_desc"]}', cruser = '${data["cruser"]}'
               where id_jobdesc = ${check.data.id_jobdesc}
           `;
 
     await db
-      .none(qJob)
+      .oneOrNone(qJob)
       .then(() => {
         result = {
           status: true,
@@ -402,17 +402,17 @@ exports.addLingkupKerja = async function (data) {
     let qInsert = `
             insert into tb_jobdesc_lingkup_kerja (id_jobdesc, kategori, desc1, desc2, desc3, cruser)
             values (${check.data.id_jobdesc}, '${data["kategori"]}', '${data["desc1"]}', '${data["desc2"]}', '${data["desc3"]}', '${data["cruser"]}')
+            returning field_id
         `;
 
     await db
-      .none(qInsert)
+      .oneOrNone(qInsert)
       .then((inserted) => {
         result = {
           status: true,
-          data: { field_id: inserted.field_id, ...data },
+          data: { field_id: inserted.field_id },
           msg: "OK",
         };
-
         // Log
         insertLog(
           "ADD",
@@ -435,13 +435,18 @@ exports.addLingkupKerja = async function (data) {
   return result;
 };
 
-exports.getLingkupKerja = async function (id_jobdesc) {
-  let result = { status: false, data: [], msg: "No data found." },
-    qSelect = `
-            select * from tb_jobdesc_lingkup_kerja
-            where id_jobdesc = ${id_jobdesc}
-            order by field_id
-        `;
+exports.getLingkupKerja = async function (id_jobdesc, kategori) {
+  let result = { status: false, data: [], msg: "No data found." };
+
+  let whereKategori = kategori ? `and kategori = '${kategori}'` : "";
+
+  qSelect = `
+    select * from tb_jobdesc_lingkup_kerja
+    where id_jobdesc = ${id_jobdesc} 
+    ${whereKategori}
+    order by field_id
+  `;
+  console.log(qSelect);
 
   await db
     .any(qSelect)
@@ -512,7 +517,7 @@ exports.deleteLingkupKerja = async function (field_id, cruser) {
     qDelete = `delete from tb_jobdesc_lingkup_kerja where field_id = ${field_id}`;
 
   await db
-    .none(qDelete)
+    .oneOrNone(qDelete)
     .then((_) => {
       result = { status: true, data: { field_id }, msg: "OK" };
 
@@ -548,7 +553,7 @@ exports.addHubunganKerja = async function (data) {
   if (check.status) {
     qInsert = `
               insert into tb_jobdesc_hub_kerja (id_jobdesc, kategori, desc1, desc2, cruser)
-              values (${data["id_jobdesc"]}, '${data["kategori"]}', '${data["desc1"]}', '${data["desc2"]}', '${data["cruser"]}')
+              values (${check.data.id_jobdesc}, '${data["kategori"]}', '${data["desc1"]}', '${data["desc2"]}', '${data["cruser"]}')
               returning field_id
           `;
 
@@ -625,7 +630,7 @@ exports.updateHubunganKerja = async function (data) {
         `;
 
   await db
-    .none(qUpdate)
+    .oneOrNone(qUpdate)
     .then((_) => {
       result = { status: true, data: data, msg: "OK" };
 
@@ -659,7 +664,7 @@ exports.deleteHubunganKerja = async function (field_id, cruser) {
     qDelete = `delete from tb_jobdesc_hub_kerja where field_id = ${field_id}`;
 
   await db
-    .none(qDelete)
+    .oneOrNone(qDelete)
     .then((_) => {
       result = { status: true, data: { field_id }, msg: "OK" };
 
@@ -695,7 +700,7 @@ exports.addDimensiJabatan = async function (data) {
   if (check.status) {
     qInsert = `
             insert into tb_jobdesc_dimensi_jabatan (id_jobdesc, kategori, desc1, desc2, cruser)
-            values (${data["id_jobdesc"]}, '${data["kategori"]}', '${data["desc1"]}', '${data["desc2"]}', '${data["cruser"]}')
+            values (${check.data.id_jobdesc}, '${data["kategori"]}', '${data["desc1"]}', '${data["desc2"]}', '${data["cruser"]}')
             returning field_id
         `;
 
@@ -806,7 +811,7 @@ exports.deleteDimensiJabatan = async function (field_id, cruser) {
     qDelete = `delete from tb_jobdesc_dimensi_jabatan where field_id = ${field_id}`;
 
   await db
-    .none(qDelete)
+    .oneOrNone(qDelete)
     .then((_) => {
       result = { status: true, data: { field_id }, msg: "OK" };
 
@@ -842,7 +847,7 @@ exports.addTantanganJabatan = async function (data) {
   if (check.status) {
     qInsert = `
             insert into tb_jobdesc_tantangan_jabatan (id_jobdesc, desc1, cruser)
-            values (${data["id_jobdesc"]}, '${data["desc1"]}', '${data["cruser"]}')
+            values (${check.data.id_jobdesc}, '${data["desc1"]}', '${data["cruser"]}')
             returning field_id
         `;
 
@@ -950,7 +955,7 @@ exports.deleteTantanganJabatan = async function (field_id, cruser) {
     qDelete = `delete from tb_jobdesc_tantangan_jabatan where field_id = ${field_id}`;
 
   await db
-    .none(qDelete)
+    .oneOrNone(qDelete)
     .then((_) => {
       result = { status: true, data: { field_id }, msg: "OK" };
 
@@ -982,7 +987,7 @@ exports.addLokasiKerja = async function (data) {
   if (check.status) {
     qInsert = `
             insert into tb_jobdesc_lokasi_kerja (id_jobdesc, kategori, desc1, cruser)
-            values (${data["id_jobdesc"]}, '${data["kategori"]}', '${data["desc1"]}', '${data["cruser"]}')
+            values (${check.data.id_jobdesc}, '${data["kategori"]}', '${data["desc1"]}', '${data["cruser"]}')
             returning field_id
         `;
 
@@ -1124,7 +1129,7 @@ exports.addAlatKerja = async function (data) {
   if (check.status) {
     qInsert = `
             insert into tb_jobdesc_alat_kerja (id_jobdesc, desc1, cruser)
-            values (${data["id_jobdesc"]}, '${data["desc1"]}', '${data["cruser"]}')
+            values (${check.data.id_jobdesc}, '${data["desc1"]}', '${data["cruser"]}')
             returning field_id
         `;
 
@@ -1260,7 +1265,7 @@ exports.addKualifikasiJabatan = async function (data) {
   if (check.status) {
     qInsert = `
             insert into tb_jobdesc_kualifikasi_jabatan (id_jobdesc, kategori, desc1, desc2, cruser)
-            values (${data["id_jobdesc"]}, '${data["kategori"]}', '${data["desc1"]}', '${data["desc2"]}', '${data["cruser"]}')
+            values (${check.data.id_jobdesc}, '${data["kategori"]}', '${data["desc1"]}', '${data["desc2"]}', '${data["cruser"]}')
             returning field_id
         `;
 
