@@ -72,6 +72,8 @@ exports.addLingkupKerja = async (req, res) => {
 };
 
 exports.getLingkupKerja = async (req, res) => {
+  if (req.body.kategori == "Divisi") {
+  }
   let id_jobdesc = req.body.id_jobdesc || req.query.id_jobdesc;
   let kategori = req.body.kategori || req.query.kategori;
   let result = await jobDescModel.getLingkupKerja(id_jobdesc, kategori);
