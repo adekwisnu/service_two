@@ -302,3 +302,45 @@
                 bg.dept_name,
                 bg.nama_bagian
         , err: relation "vw_seaman_rank" does not exist
+2025-11-18 19:55:38 - Error: jobDescModel / getJobTitle / qJobTitle: 
+            select distinct
+                bg.id_bagian,
+                bg.nama_bagian,
+                bg.dept_name as nama_departemen
+            from tb_bagian bg
+            inner join vw_seaman_rank sr on sr.id_bagian = bg.id_bagian and sr.status = 'SIGN ON'
+            where 
+                bg.aktif = 1
+                and length(bg.dept_name) > 1 
+            order by 
+                bg.dept_name,
+                bg.nama_bagian
+        , err: connect ETIMEDOUT 192.168.7.110:5432
+2025-11-18 19:56:06 - Error: jobDescModel / getJobTitle / qJobTitle: 
+            select distinct
+                bg.id_bagian,
+                bg.nama_bagian,
+                bg.dept_name as nama_departemen
+            from tb_bagian bg
+            inner join vw_seaman_rank sr on sr.id_bagian = bg.id_bagian and sr.status = 'SIGN ON'
+            where 
+                bg.aktif = 1
+                and length(bg.dept_name) > 1 
+            order by 
+                bg.dept_name,
+                bg.nama_bagian
+        , err: connect ETIMEDOUT 192.168.7.110:5432
+2025-11-18 19:56:28 - Error: jobDescModel / getJobTitle / qJobTitle: 
+            select distinct
+                bg.id_bagian,
+                bg.nama_bagian,
+                bg.dept_name as nama_departemen
+            from tb_bagian bg
+            inner join vw_seaman_rank sr on sr.id_bagian = bg.id_bagian and sr.status = 'SIGN ON'
+            where 
+                bg.aktif = 1
+                and length(bg.dept_name) > 1 
+            order by 
+                bg.dept_name,
+                bg.nama_bagian
+        , err: connect ETIMEDOUT 192.168.7.110:5432
