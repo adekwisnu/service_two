@@ -1,8 +1,8 @@
-const jobDescModel = require("../../models/web/jobDescModel");
+const claimModel = require("../../models/web/claimModel");
 
 exports.getRun = (req, res) => {
   res.status(200);
-  res.end("Mobile service for web Job Desc is running...");
+  res.end("Mobile service for web Claim is running...");
 };
 
 // ==================== USER & JOB TITLE ====================
@@ -12,11 +12,17 @@ exports.userLogin = async (req, res) => {
   let ip_address = req.body.ip_address;
   let user_agent = req.body.user_agent;
 
-  let result = await jobDescModel.userLogin(
+  let result = await claimModel.userLogin(
     username,
     password,
     ip_address,
     user_agent
   );
+  res.status(200).json(result);
+};
+
+// ==================== CLAIM ====================
+exports.newFormClaim = async (req, res) => {
+  let result = await claimModel.newFormClaim(req.body);
   res.status(200).json(result);
 };

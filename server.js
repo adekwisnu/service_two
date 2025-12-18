@@ -7,12 +7,12 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.get('/', (req, res) => {
-  res.send('Hello World!');
+  res.send('Hello Worldz!');
 });
 
 // Load routes - PANGGIL sebagai function dengan parameter app
-const jobDescRoute = require('./api/routes/web/jobDescRoute');
-jobDescRoute(app); // <-- INI YANG PENTING
+const claimRoute = require('./api/routes/web/claimRoute');
+claimRoute(app); // <-- INI YANG PENTING
 
 // Jalankan server
 const PORT = 3000;

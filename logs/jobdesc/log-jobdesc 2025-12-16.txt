@@ -1,0 +1,63 @@
+2025-12-16 15:01:12 - Error: jobDescModel / userLogin / qLogin: 
+            select     
+                u.username, 
+                s.nama as nama_karyawan,
+                kt.id as id_kota, 
+                kt.kode_kota,
+                kt.nama_kota,
+                coalesce(readwrite_rights, '') as readwrite_rights,
+                u.web_rights,
+                b.nama_bagian
+            from tb_user u 
+            inner join tb_seaman s on s.nipdepo = u.nip  
+            inner join vw_seaman_rank r on r.id_seaman = s.id_seaman and r.status in ('SIGN ON','MUTATION')
+            inner join tb_bagian b on b.id_bagian = r.id_bagian 
+            left join vw_list_kota kt on kt.kode_kota = u.kodekota
+            where 
+                upper(u.username) = upper('awisnu')
+                and (u.locked is null or u.locked = 0)
+                and "checkUID"('awisnu', 'rahasia666.') = '1'
+            limit 1
+        , err: jwt is not defined
+2025-12-16 15:01:21 - Error: jobDescModel / userLogin / qLogin: 
+            select     
+                u.username, 
+                s.nama as nama_karyawan,
+                kt.id as id_kota, 
+                kt.kode_kota,
+                kt.nama_kota,
+                coalesce(readwrite_rights, '') as readwrite_rights,
+                u.web_rights,
+                b.nama_bagian
+            from tb_user u 
+            inner join tb_seaman s on s.nipdepo = u.nip  
+            inner join vw_seaman_rank r on r.id_seaman = s.id_seaman and r.status in ('SIGN ON','MUTATION')
+            inner join tb_bagian b on b.id_bagian = r.id_bagian 
+            left join vw_list_kota kt on kt.kode_kota = u.kodekota
+            where 
+                upper(u.username) = upper('aWisnu')
+                and (u.locked is null or u.locked = 0)
+                and "checkUID"('aWisnu', 'Rahasia666.') = '1'
+            limit 1
+        , err: jwt is not defined
+2025-12-16 15:01:30 - Error: jobDescModel / userLogin / qLogin: 
+            select     
+                u.username, 
+                s.nama as nama_karyawan,
+                kt.id as id_kota, 
+                kt.kode_kota,
+                kt.nama_kota,
+                coalesce(readwrite_rights, '') as readwrite_rights,
+                u.web_rights,
+                b.nama_bagian
+            from tb_user u 
+            inner join tb_seaman s on s.nipdepo = u.nip  
+            inner join vw_seaman_rank r on r.id_seaman = s.id_seaman and r.status in ('SIGN ON','MUTATION')
+            inner join tb_bagian b on b.id_bagian = r.id_bagian 
+            left join vw_list_kota kt on kt.kode_kota = u.kodekota
+            where 
+                upper(u.username) = upper('aWisnu')
+                and (u.locked is null or u.locked = 0)
+                and "checkUID"('aWisnu', 'Rahasia666.') = '1'
+            limit 1
+        , err: jwt is not defined

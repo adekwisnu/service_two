@@ -45,18 +45,17 @@ exports.userLogin = async function (
   await db
     .oneOrNone(qLogin)
     .then(async (data) => {
-      if (data != null) {
-        result = { status: true, data, msg: "OK" };
+      // if (data != null) {
+      //   result = { status: true, data, msg: "OK" };
+       if (data) {
+        result = {
+          status: true,
+          data: {
+            user: data,
+          },
+          msg: "Login successful."
+        };
 
-        // log
-        insertLog(
-          "LOGIN",
-          "LOGIN",
-          "Login web Job Desc",
-          ip_address,
-          user_agent,
-          username
-        );
       }
     })
     .catch((err) => {
@@ -68,5 +67,10 @@ exports.userLogin = async function (
     });
 
   return result;
+};
+
+exports.newFormClaim = async function (data){
+
+  console.log("data di simpan", data);
 };
 
