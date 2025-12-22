@@ -26,3 +26,19 @@ exports.newFormClaim = async (req, res) => {
   let result = await claimModel.newFormClaim(req.body);
   res.status(200).json(result);
 };
+
+exports.getKapalClaim = async (req, res) => {
+  let result = await claimModel.getKapalClaim(req.body);
+  res.status(200).json(result);
+};
+
+exports.getBongkaranClaim = async (req, res) => {
+  let result = await claimModel.getBongkaranClaim(req.body);
+  res.status(200).json(result);
+};
+
+exports.getMuatanClaim = async (req, res) => {
+  let result = await claimModel.getMuatanClaim(req.body);
+  res.status(200).json(result);
+};
+

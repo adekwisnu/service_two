@@ -74,3 +74,121 @@ exports.newFormClaim = async function (data){
   console.log("data di simpan", data);
 };
 
+exports.getKapalClaim = async function (data){
+let { id_kota } = data || {};
+if (!id_kota) id_kota = 'null'; // Prevent SQL error if undefined
+let result = { status: false, data: [], msg: "Invalid username / password." },
+  qKapalClaim = ` 
+          SELECT	
+              k.nama_kapal,
+              "getVoyNumber"(v.kode_voyage) AS voy_no,
+              -- Format: Nama Kapal / No Voy / KODEASAL-KODETUJUAN
+              k.nama_kapal || ' / ' || "getVoyNumber"(v.kode_voyage) || ' / ' || ka.kode_kota || '-' || kt.kode_kota AS vessel,
+              v.kode_voyage,
+              v.id_kota_asal,
+              v.id_kota_tujuan,
+              COALESCE(to_char(v.ta, 'DD Mon YY HH24:MI'), '') AS ta,
+              COALESCE(to_char(v.td, 'DD Mon YY HH24:MI'), '') AS td
+          FROM voyage v
+          INNER JOIN kapal k ON k.kode_kapal = v.kode_kapal
+              AND k.kode_kapal NOT IN ('OTH', 'TITIP', 'KA')
+          LEFT JOIN vw_list_kota ka ON v.id_kota_asal = ka.id
+          LEFT JOIN vw_list_kota kt ON v.id_kota_tujuan = kt.id
+          WHERE 
+              (v.id_kota_asal = ${id_kota} OR v.id_kota_tujuan = ${id_kota})
+              AND COALESCE(v.ta, v.td)::date >= CURRENT_DATE - INTERVAL '30 days'
+          ORDER BY 
+              COALESCE(v.ta, v.td) DESC;
+      `;
+
+await db
+    .any(qKapalClaim)
+    .then(async (data) => {
+        if (data) {
+            result = {
+                status: true,
+                data: data, // Changed from { user: data }
+                msg: "OK"   // Changed from "Login successful."
+            };
+        }
+    })
+    .catch((err) => {
+      logger.logJobDesc(
+        `Error: jobDescModel / userLogin / qLogin: ${qKapalClaim}, err: ${
+          err.message || err
+        }`
+      );
+    });
+
+  return result;
+};
+
+exports.getBongkaranClaim = async function (data){
+  let { kode_voyage } = data || {};
+  if (!kode_voyage) kode_voyage = 'null';
+  let result = { status: false, data: [], msg: "Invalid username / password." },
+    qBongkaranClaim = ` 
+          SELECT 
+            nobl,
+            kode_do,
+            kode_kontainer
+          FROM dokontainer
+          WHERE kode_voyage = '${kode_voyage}'
+    `;
+    await db
+    .any(qBongkaranClaim)
+    .then(async (data) => {
+        if (data) {
+            result = {
+                status: true,
+                data: data, // Changed from { user: data }
+                msg: "OK"   // Changed from "Login successful."
+            };
+        }
+    })
+    .catch((err) => {
+      logger.logJobDesc(
+        `Error: jobDescModel / userLogin / qLogin: ${qBongkaranClaim}, err: ${
+          err.message || err
+        }`
+      );
+    });
+
+    return result;
+};
+
+exports.getMuatanClaim = async function (data){
+  let { kode_voyage } = data || {};
+  if (!kode_voyage) kode_voyage = 'null';
+  let result = { status: false, data: [], msg: "Invalid username / password." },
+    qMuatanClaim = ` 
+          SELECT 
+            kode_kontainer,
+            kode_ref,
+            urutan
+          FROM daftarmuat
+          WHERE kode_voyage = '${kode_voyage}'
+    `;
+    await db
+    .any(qMuatanClaim)
+    .then(async (data) => {
+        if (data) {
+            result = {
+                status: true,
+                data: data, // Changed from { user: data }
+                msg: "OK"   // Changed from "Login successful."
+            };
+        }
+    })
+    .catch((err) => {
+      logger.logJobDesc(
+        `Error: jobDescModel / userLogin / qLogin: ${qMuatanClaim}, err: ${
+          err.message || err
+        }`
+      );
+    });
+
+    return result;
+};
+
+
