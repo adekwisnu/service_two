@@ -70,13 +70,81 @@ exports.userLogin = async function (
 };
 
 exports.newFormClaim = async function (data){
+  let qInsert;
+  let result = {
+    status: false,
+    data: [],
+    msg: "Unable to add Claim.",
+  };
 
-  console.log("data di simpan", data);
+  try {
+    qInsert = ` 
+    INSERT INTO tb_container_claim (id_claim, kode_voyage, kode_kontainer, tgl_kejadian, deskripsi, status, nominal_estimasi, cruser)
+      VALUES (
+        'CC' || to_char(current_timestamp, '-YY-') || lpad(sid_next('CONTAINER_CLAIM_WEB'), 6, '0'), 
+        '${data.nama_kapal}', 
+        '${data.nomor_container}', 
+        '${data.tgl_kejadian}', 
+        '${data.penyebab}', 
+        '0', 
+        '${data.estimasi_nominal}', 
+        '${data.username}'
+      )
+    `;
+    await db.none(qInsert);
+    result = {
+      status: true,
+      data: [],
+      msg: "Claim added successfully.",
+    };
+  } catch (error) {
+    logger.logJobDesc(
+      `Error: jobDescModel / userLogin / qLogin: ${qInsert}, err: ${
+        error.message || error
+      }`
+    );
+  }
 };
+
+exports.getFormClaim = async function (data){
+  let result = { status: false, data: [], msg: "No data found." };
+  let qSelect = ` 
+        SELECT 
+            id_claim,
+            kode_voyage,
+            kode_kontainer,
+            tgl_kejadian,
+            deskripsi,
+            status,
+            nominal_estimasi
+        FROM tb_container_claim
+      `;
+
+  await db
+    .any(qSelect)
+    .then(async (data) => {
+        if (data) {
+            result = {
+                status: true,
+                data: data,
+                msg: "OK"
+            };
+        }
+    })
+    .catch((err) => {
+      logger.logJobDesc(
+        `Error: jobDescModel / userLogin / qLogin: ${qSelect}, err: ${
+          err.message || err
+        }`
+      );
+    });
+
+  return result;
+}
 
 exports.getKapalClaim = async function (data){
 let { id_kota } = data || {};
-if (!id_kota) id_kota = 'null'; // Prevent SQL error if undefined
+if (!id_kota) id_kota = 'null'; 
 let result = { status: false, data: [], msg: "Invalid username / password." },
   qKapalClaim = ` 
           SELECT	
@@ -96,6 +164,7 @@ let result = { status: false, data: [], msg: "Invalid username / password." },
           LEFT JOIN vw_list_kota kt ON v.id_kota_tujuan = kt.id
           WHERE 
               (v.id_kota_asal = ${id_kota} OR v.id_kota_tujuan = ${id_kota})
+              AND (case when v.id_kota_asal = ${id_kota} then v.td is not null else v.ta is not null end)
               AND COALESCE(v.ta, v.td)::date >= CURRENT_DATE - INTERVAL '30 days'
           ORDER BY 
               COALESCE(v.ta, v.td) DESC;
@@ -124,11 +193,11 @@ await db
 };
 
 exports.getBongkaranClaim = async function (data){
-  let { kode_voyage, kategori, ta } = data || {};
+  let { kode_voyage, kategori } = data || {};
   
   if (!kode_voyage) kode_voyage = 'null';
-  if (kategori == 'Bongkaran' && ta != '') {
-    console.log("AKU BONGKAR: ", true);
+  //BONGKARAN
+  if (kategori == 'Bongkaran') {
     let result = { status: false, data: [], msg: "Invalid username / password." },
     qBongkaranClaim = ` 
           SELECT 
@@ -160,7 +229,7 @@ exports.getBongkaranClaim = async function (data){
     return result;
   }
   else{
-    console.log("AKU BONGKAR: ", false);
+    //MUATAN
     let result = { status: false, data: [], msg: "Invalid username / password." },
     qBongkaranClaim = ` 
           SELECT 

@@ -1,0 +1,26 @@
+2025-12-23 13:26:50 - Error: jobDescModel / userLogin / qLogin:  
+        SELECT 
+            id_claim,
+            kode_voyage,
+            kode_kontainer,
+            tgl_kejadian,
+            deskripsi,
+            status,
+            nominal_estimasi,
+            cruser
+        FROM tb_container_claim
+        WHERE id_claim = 'CC-25-000004'
+      , err: connect ETIMEDOUT 192.168.7.110:5432
+2025-12-23 13:28:25 - Error: jobDescModel / userLogin / qLogin:  
+        SELECT 
+            id_claim,
+            kode_voyage,
+            kode_kontainer,
+            tgl_kejadian,
+            deskripsi,
+            status,
+            nominal_estimasi,
+            cruser
+        FROM tb_container_claim
+        WHERE id_claim = 'CC-25-000004'
+      , err: connect ETIMEDOUT 192.168.7.110:5432

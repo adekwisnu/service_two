@@ -38,8 +38,8 @@ exports.getBongkaranClaim = async (req, res) => {
   res.status(200).json(result);
 };
 
-exports.getMuatanClaim = async (req, res) => {
-  let result = await claimModel.getMuatanClaim(req.body);
+exports.getFormClaim = async (req, res) => {
+  let result = await claimModel.getFormClaim(req.body);
   res.status(200).json(result);
 };
 
