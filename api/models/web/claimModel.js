@@ -124,9 +124,12 @@ await db
 };
 
 exports.getBongkaranClaim = async function (data){
-  let { kode_voyage } = data || {};
+  let { kode_voyage, kategori, ta } = data || {};
+  
   if (!kode_voyage) kode_voyage = 'null';
-  let result = { status: false, data: [], msg: "Invalid username / password." },
+  if (kategori == 'Bongkaran' && ta != '') {
+    console.log("AKU BONGKAR: ", true);
+    let result = { status: false, data: [], msg: "Invalid username / password." },
     qBongkaranClaim = ` 
           SELECT 
             nobl,
@@ -155,13 +158,11 @@ exports.getBongkaranClaim = async function (data){
     });
 
     return result;
-};
-
-exports.getMuatanClaim = async function (data){
-  let { kode_voyage } = data || {};
-  if (!kode_voyage) kode_voyage = 'null';
-  let result = { status: false, data: [], msg: "Invalid username / password." },
-    qMuatanClaim = ` 
+  }
+  else{
+    console.log("AKU BONGKAR: ", false);
+    let result = { status: false, data: [], msg: "Invalid username / password." },
+    qBongkaranClaim = ` 
           SELECT 
             kode_kontainer,
             kode_ref,
@@ -170,7 +171,7 @@ exports.getMuatanClaim = async function (data){
           WHERE kode_voyage = '${kode_voyage}'
     `;
     await db
-    .any(qMuatanClaim)
+    .any(qBongkaranClaim)
     .then(async (data) => {
         if (data) {
             result = {
@@ -182,13 +183,15 @@ exports.getMuatanClaim = async function (data){
     })
     .catch((err) => {
       logger.logJobDesc(
-        `Error: jobDescModel / userLogin / qLogin: ${qMuatanClaim}, err: ${
+        `Error: jobDescModel / userLogin / qLogin: ${qBongkaranClaim}, err: ${
           err.message || err
         }`
       );
     });
 
     return result;
+  }
 };
+
 
 
