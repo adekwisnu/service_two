@@ -1,0 +1,165 @@
+2025-12-24 13:12:52 - Error: jobDescModel / userLogin / qLogin:  
+          SELECT	
+              k.nama_kapal,
+              "getVoyNumber"(v.kode_voyage) AS voy_no,
+              -- Format: Nama Kapal / No Voy / KODEASAL-KODETUJUAN
+              k.nama_kapal || ' / ' || "getVoyNumber"(v.kode_voyage) || ' / ' || ka.kode_kota || '-' || kt.kode_kota AS vessel,
+              v.kode_voyage,
+              v.id_kota_asal,
+              v.id_kota_tujuan,
+              COALESCE(to_char(v.ta, 'DD Mon YY HH24:MI'), '') AS ta,
+              COALESCE(to_char(v.td, 'DD Mon YY HH24:MI'), '') AS td
+          FROM voyage v
+          INNER JOIN kapal k ON k.kode_kapal = v.kode_kapal
+              AND k.kode_kapal NOT IN ('OTH', 'TITIP', 'KA')
+          LEFT JOIN vw_list_kota ka ON v.id_kota_asal = ka.id
+          LEFT JOIN vw_list_kota kt ON v.id_kota_tujuan = kt.id
+          WHERE 
+              (v.id_kota_asal = 10 OR v.id_kota_tujuan = 10)
+              AND (case when v.id_kota_asal = 10 then v.td is not null else v.ta is not null end)
+              AND COALESCE(v.ta, v.td)::date >= CURRENT_DATE - INTERVAL '30 days'
+          ORDER BY 
+              COALESCE(v.ta, v.td) DESC;
+      , err: connect ECONNABORTED 192.168.7.110:5432
+2025-12-24 14:35:20 - Error: jobDescModel / userLogin / qLogin:  
+    INSERT INTO tb_container_claim (id_claim, kode_voyage, kode_kontainer, tgl_kejadian, deskripsi, status, image_id_1, image_id_2, image_id_3, image_id_4, nominal_estimasi, cruser)
+      VALUES (
+        'CC' || to_char(current_timestamp, '-YY-') || lpad(sid_next('CONTAINER_CLAIM_WEB'), 6, '0'), 
+        'LSM  /SBY-MKS/472/2025', 
+        'TGHU 810668-1', 
+        'undefined', 
+        '<p>a</p>', 
+        '0', 
+        'undefined', 
+        'undefined', 
+        'undefined', 
+        'undefined', 
+        '1', 
+        'undefined'
+      )
+        RETURNING id_claim;
+    , err: column "image_id_1" of relation "tb_container_claim" does not exist
+2025-12-24 14:36:52 - Error: jobDescModel / userLogin / qLogin:  
+    INSERT INTO tb_container_claim (id_claim, kode_voyage, kode_kontainer, tgl_kejadian, deskripsi, status, img_id_1, img_id_2, img_id_3, img_id_4, nominal_estimasi, cruser)
+      VALUES (
+        'CC' || to_char(current_timestamp, '-YY-') || lpad(sid_next('CONTAINER_CLAIM_WEB'), 6, '0'), 
+        'LSM  /SBY-MKS/472/2025', 
+        'TGHU 810668-1', 
+        'undefined', 
+        '<p>a</p>', 
+        '0', 
+        '', 
+        '', 
+        '', 
+        '', 
+        '1', 
+        'undefined'
+      )
+        RETURNING id_claim;
+    , err: invalid input syntax for type timestamp: "undefined"
+2025-12-24 14:37:56 - Error: jobDescModel / userLogin / qLogin:  
+    INSERT INTO tb_container_claim (id_claim, kode_voyage, kode_kontainer, tgl_kejadian, deskripsi, status, img_id_1, img_id_2, img_id_3, img_id_4, nominal_estimasi, cruser)
+      VALUES (
+        'CC' || to_char(current_timestamp, '-YY-') || lpad(sid_next('CONTAINER_CLAIM_WEB'), 6, '0'), 
+        'TPI  /JYP-SBY/272/2025', 
+        'TAKU 238627-0', 
+        'undefined', 
+        '<p>aaa</p>', 
+        '0', 
+        '', 
+        '', 
+        '', 
+        '', 
+        '1234', 
+        'undefined'
+      )
+        RETURNING id_claim;
+    , err: invalid input syntax for type timestamp: "undefined"
+2025-12-24 14:39:39 - Error: jobDescModel / userLogin / qLogin:  
+    INSERT INTO tb_container_claim (id_claim, kode_voyage, kode_kontainer, tgl_kejadian, deskripsi, status, img_id_1, img_id_2, img_id_3, img_id_4, nominal_estimasi, cruser)
+      VALUES (
+        'CC' || to_char(current_timestamp, '-YY-') || lpad(sid_next('CONTAINER_CLAIM_WEB'), 6, '0'), 
+        'TPI  /JYP-SBY/272/2025', 
+        'TAKU 238627-0', 
+        '2025-12-24', 
+        '<p>aaa</p>', 
+        '0', 
+        '', 
+        '', 
+        '', 
+        '', 
+        '1234', 
+        'undefined'
+      )
+        RETURNING id_claim;
+    , err: No return data was expected.
+2025-12-24 14:41:54 - Error: jobDescModel / userLogin / qLogin:  
+    INSERT INTO tb_container_claim (id_claim, kode_voyage, kode_kontainer, tgl_kejadian, deskripsi, status, img_id_1, img_id_2, img_id_3, img_id_4, nominal_estimasi, cruser)
+      VALUES (
+        'CC' || to_char(current_timestamp, '-YY-') || lpad(sid_next('CONTAINER_CLAIM_WEB'), 6, '0'), 
+        'TPI  /JYP-SBY/272/2025', 
+        'TAKU 238627-0', 
+        '2025-12-24', 
+        '<p>aaa</p>', 
+        '0', 
+        '', 
+        '', 
+        '', 
+        '', 
+        '1234', 
+        'undefined'
+      )
+        RETURNING id_claim;
+    , err: No return data was expected.
+2025-12-24 14:42:52 - Error: jobDescModel / userLogin / qLogin:  
+    INSERT INTO tb_container_claim (id_claim, kode_voyage, kode_kontainer, tgl_kejadian, deskripsi, status, img_id_1, img_id_2, img_id_3, img_id_4, nominal_estimasi)
+      VALUES (
+        'CC' || to_char(current_timestamp, '-YY-') || lpad(sid_next('CONTAINER_CLAIM_WEB'), 6, '0'), 
+        'TPI  /JYP-SBY/272/2025', 
+        'TAKU 238627-0', 
+        '2025-12-24', 
+        '<p>aaa</p>', 
+        '0', 
+        '', 
+        '', 
+        '', 
+        '', 
+        '1234', 
+        'undefined'
+      )
+        RETURNING id_claim;
+    , err: INSERT has more expressions than target columns
+2025-12-24 14:43:10 - Error: jobDescModel / userLogin / qLogin:  
+    INSERT INTO tb_container_claim (id_claim, kode_voyage, kode_kontainer, tgl_kejadian, deskripsi, status, img_id_1, img_id_2, img_id_3, img_id_4, nominal_estimasi)
+      VALUES (
+        'CC' || to_char(current_timestamp, '-YY-') || lpad(sid_next('CONTAINER_CLAIM_WEB'), 6, '0'), 
+        'TPI  /JYP-SBY/272/2025', 
+        'TAKU 238627-0', 
+        '2025-12-24', 
+        '<p>aaa</p>', 
+        '0', 
+        '', 
+        '', 
+        '', 
+        '', 
+        '1234',
+      )
+        RETURNING id_claim;
+    , err: syntax error at or near ")"
+2025-12-24 14:45:00 - Error: jobDescModel / userLogin / qLogin:  
+    INSERT INTO tb_container_claim (id_claim, kode_voyage, kode_kontainer, tgl_kejadian, deskripsi, status, img_id_1, img_id_2, img_id_3, img_id_4, nominal_estimasi)
+      VALUES (
+        'CC' || to_char(current_timestamp, '-YY-') || lpad(sid_next('CONTAINER_CLAIM_WEB'), 6, '0'), 
+        'TPI  /JYP-SBY/272/2025', 
+        'TAKU 238627-0', 
+        '2025-12-24', 
+        '<p>aaa</p>', 
+        '0', 
+        '', 
+        '', 
+        '', 
+        '', 
+        '1234'
+      )
+        RETURNING id_claim;
+    , err: No return data was expected.

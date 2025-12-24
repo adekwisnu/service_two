@@ -25,6 +25,8 @@ module.exports = function (app) {
   app.post("/api/claim/new-form-claim", claimController.newFormClaim);
   // Get Form Claim
   app.post("/api/claim/get-form-claim", claimController.getFormClaim);
+  // Update Form Claim
+  app.post("/api/claim/update-form-claim", claimController.updateFormClaim);
 
 
   // Get Nama Kapal

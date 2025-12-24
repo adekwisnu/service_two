@@ -70,46 +70,47 @@ exports.userLogin = async function (
 };
 
 exports.newFormClaim = async function (data){
-  console.log("data di simpan", data);
-  console.log(data.foto_kejadian);
-  // let qInsert;
-  // let result = {
-  //   status: false,
-  //   data: [],
-  //   msg: "Unable to add Claim.",
-  // };
+  let qInsert;
+  let result = {
+    status: false,
+    data: [],
+    msg: "Unable to add Claim.",
+  };
 
-  // try {
-  //   qInsert = ` 
-  //   INSERT INTO tb_container_claim (id_claim, kode_voyage, kode_kontainer, tgl_kejadian, deskripsi, status, image_id_1, image_id_2, image_id_3, image_id_4, nominal_estimasi, cruser)
-  //     VALUES (
-  //       'CC' || to_char(current_timestamp, '-YY-') || lpad(sid_next('CONTAINER_CLAIM_WEB'), 6, '0'), 
-  //       '${data.nama_kapal}', 
-  //       '${data.nomor_container}', 
-  //       '${data.tgl_kejadian}', 
-  //       '${data.penyebab}', 
-  //       '0', 
-  //       '${data.image_id_1}', 
-  //       '${data.image_id_2}', 
-  //       '${data.image_id_3}', 
-  //       '${data.image_id_4}', 
-  //       '${data.estimasi_nominal}', 
-  //       '${data.username}'
-  //     )
-  //   `;
-  //   await db.none(qInsert);
-  //   result = {
-  //     status: true,
-  //     data: [],
-  //     msg: "Claim added successfully.",
-  //   };
-  // } catch (error) {
-  //   logger.logJobDesc(
-  //     `Error: jobDescModel / userLogin / qLogin: ${qInsert}, err: ${
-  //       error.message || error
-  //     }`
-  //   );
-  // }
+  try {
+    qInsert = ` 
+    INSERT INTO tb_container_claim (id_claim, kode_voyage, kode_kontainer, tgl_kejadian, deskripsi, status, img_id_1, img_id_2, img_id_3, img_id_4, nominal_estimasi)
+      VALUES (
+        'CC' || to_char(current_timestamp, '-YY-') || lpad(sid_next('CONTAINER_CLAIM_WEB'), 6, '0'), 
+        '${data.nama_kapal}', 
+        '${data.nomor_container}', 
+        '${data.tanggal_kejadian}', 
+        '${data.penyebab}', 
+        '0', 
+        '${data.img_id_1 || ''}', 
+        '${data.img_id_2 || ''}', 
+        '${data.img_id_3 || ''}', 
+        '${data.img_id_4 || ''}', 
+        '${data.estimasi_nominal}'
+      )
+        RETURNING id_claim;
+    `;
+    const insertResult = await db.one(qInsert);
+    result = {
+      status: true,
+      data: {
+        id_claim: insertResult.id_claim
+      },
+      msg: "Claim added successfully.",
+    };
+  } catch (error) {
+    logger.logJobDesc(
+      `Error: jobDescModel / userLogin / qLogin: ${qInsert}, err: ${
+        error.message || error
+      }`
+    );
+  }
+  return result;
 };
 
 exports.getFormClaim = async function (data){
@@ -147,6 +148,51 @@ exports.getFormClaim = async function (data){
 
   return result;
 }
+
+exports.updateFormClaim = async function (data) {
+  let qUpdate;
+  let result = {
+    status: false,
+    data: [],
+    msg: "Unable to update Claim.",
+  };
+  try {
+    // Validasi id_claim
+    if (!data.id_claim) {
+      return {
+        status: false,
+        data: [],
+        msg: "id_claim is required."
+      };
+    }
+    qUpdate = `
+      UPDATE tb_container_claim 
+      SET 
+        img_id_1 = '${data.img_id_1 || ''}',
+        img_id_2 = '${data.img_id_2 || ''}',
+        img_id_3 = '${data.img_id_3 || ''}',
+        img_id_4 = '${data.img_id_4 || ''}'
+      WHERE id_claim = '${data.id_claim}'
+    `;
+    await db.none(qUpdate);
+    
+    result = {
+      status: true,
+      data: {
+        id_claim: data.id_claim
+      },
+      msg: "Claim updated successfully with image IDs.",
+    };
+  } catch (error) {
+    logger.logJobDesc(
+      `Error: claimModel / updateFormClaim / qUpdate: ${qUpdate}, err: ${
+        error.message || error
+      }`
+    );
+  }
+  return result;
+}
+
 
 exports.getKapalClaim = async function (data){
 let { id_kota } = data || {};
