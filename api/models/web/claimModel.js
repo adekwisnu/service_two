@@ -70,40 +70,46 @@ exports.userLogin = async function (
 };
 
 exports.newFormClaim = async function (data){
-  let qInsert;
-  let result = {
-    status: false,
-    data: [],
-    msg: "Unable to add Claim.",
-  };
+  console.log("data di simpan", data);
+  console.log(data.foto_kejadian);
+  // let qInsert;
+  // let result = {
+  //   status: false,
+  //   data: [],
+  //   msg: "Unable to add Claim.",
+  // };
 
-  try {
-    qInsert = ` 
-    INSERT INTO tb_container_claim (id_claim, kode_voyage, kode_kontainer, tgl_kejadian, deskripsi, status, nominal_estimasi, cruser)
-      VALUES (
-        'CC' || to_char(current_timestamp, '-YY-') || lpad(sid_next('CONTAINER_CLAIM_WEB'), 6, '0'), 
-        '${data.nama_kapal}', 
-        '${data.nomor_container}', 
-        '${data.tgl_kejadian}', 
-        '${data.penyebab}', 
-        '0', 
-        '${data.estimasi_nominal}', 
-        '${data.username}'
-      )
-    `;
-    await db.none(qInsert);
-    result = {
-      status: true,
-      data: [],
-      msg: "Claim added successfully.",
-    };
-  } catch (error) {
-    logger.logJobDesc(
-      `Error: jobDescModel / userLogin / qLogin: ${qInsert}, err: ${
-        error.message || error
-      }`
-    );
-  }
+  // try {
+  //   qInsert = ` 
+  //   INSERT INTO tb_container_claim (id_claim, kode_voyage, kode_kontainer, tgl_kejadian, deskripsi, status, image_id_1, image_id_2, image_id_3, image_id_4, nominal_estimasi, cruser)
+  //     VALUES (
+  //       'CC' || to_char(current_timestamp, '-YY-') || lpad(sid_next('CONTAINER_CLAIM_WEB'), 6, '0'), 
+  //       '${data.nama_kapal}', 
+  //       '${data.nomor_container}', 
+  //       '${data.tgl_kejadian}', 
+  //       '${data.penyebab}', 
+  //       '0', 
+  //       '${data.image_id_1}', 
+  //       '${data.image_id_2}', 
+  //       '${data.image_id_3}', 
+  //       '${data.image_id_4}', 
+  //       '${data.estimasi_nominal}', 
+  //       '${data.username}'
+  //     )
+  //   `;
+  //   await db.none(qInsert);
+  //   result = {
+  //     status: true,
+  //     data: [],
+  //     msg: "Claim added successfully.",
+  //   };
+  // } catch (error) {
+  //   logger.logJobDesc(
+  //     `Error: jobDescModel / userLogin / qLogin: ${qInsert}, err: ${
+  //       error.message || error
+  //     }`
+  //   );
+  // }
 };
 
 exports.getFormClaim = async function (data){

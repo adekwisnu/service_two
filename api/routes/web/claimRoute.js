@@ -1,5 +1,19 @@
 module.exports = function (app) {
   const claimController = require("../../controllers/web/claimController");
+  const multer = require("multer");
+  const path = require("path");
+
+  // Multer Storage Configuration
+  const storage = multer.diskStorage({
+    destination: function (req, file, cb) {
+      cb(null, "uploads/");
+    },
+    filename: function (req, file, cb) {
+      cb(null, Date.now() + path.extname(file.originalname));
+    },
+  });
+
+  const upload = multer({ storage: storage });
 
   // Check Service
   app.get("/api/claim/", claimController.getRun);
