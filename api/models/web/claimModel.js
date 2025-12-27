@@ -79,7 +79,7 @@ exports.newFormClaim = async function (data){
 
   try {
     qInsert = ` 
-    INSERT INTO tb_container_claim (id_claim, kode_voyage, kode_kontainer, tgl_kejadian, deskripsi, status, img_id_1, img_id_2, img_id_3, img_id_4, nominal_estimasi)
+    INSERT INTO tb_container_claim (id_claim, kode_voyage, kode_kontainer, tgl_kejadian, deskripsi, status, img_id_1, img_id_2, img_id_3, img_id_4, nominal_estimasi, cruser)
       VALUES (
         'CC' || to_char(current_timestamp, '-YY-') || lpad(sid_next('CONTAINER_CLAIM_WEB'), 6, '0'), 
         '${data.nama_kapal}', 
@@ -91,7 +91,8 @@ exports.newFormClaim = async function (data){
         '${data.img_id_2 || ''}', 
         '${data.img_id_3 || ''}', 
         '${data.img_id_4 || ''}', 
-        '${data.estimasi_nominal}'
+        '${data.estimasi_nominal}',
+        '${data.username}'
       )
         RETURNING id_claim;
     `;
@@ -99,7 +100,8 @@ exports.newFormClaim = async function (data){
     result = {
       status: true,
       data: {
-        id_claim: insertResult.id_claim
+        id_claim: insertResult.id_claim,
+        username: data.username
       },
       msg: "Claim added successfully.",
     };
@@ -123,7 +125,11 @@ exports.getFormClaim = async function (data){
             tgl_kejadian,
             deskripsi,
             status,
-            nominal_estimasi
+            nominal_estimasi,
+            img_id_1,
+            img_id_2,
+            img_id_3,
+            img_id_4
         FROM tb_container_claim
       `;
 
