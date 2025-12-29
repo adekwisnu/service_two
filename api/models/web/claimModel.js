@@ -70,6 +70,7 @@ exports.userLogin = async function (
 };
 
 exports.newFormClaim = async function (data){
+  console.log("data", data);
   let qInsert;
   let result = {
     status: false,
@@ -92,7 +93,7 @@ exports.newFormClaim = async function (data){
         '${data.img_id_3 || ''}', 
         '${data.img_id_4 || ''}', 
         '${data.estimasi_nominal}',
-        '${data.username}'
+        '${data.cruser}'
       )
         RETURNING id_claim;
     `;
@@ -101,7 +102,7 @@ exports.newFormClaim = async function (data){
       status: true,
       data: {
         id_claim: insertResult.id_claim,
-        username: data.username
+        cruser: data.cruser
       },
       msg: "Claim added successfully.",
     };
@@ -115,7 +116,7 @@ exports.newFormClaim = async function (data){
   return result;
 };
 
-exports.getFormClaim = async function (data){
+exports.getFormClaim = async function (){
   let result = { status: false, data: [], msg: "No data found." };
   let qSelect = ` 
         SELECT 
@@ -126,6 +127,8 @@ exports.getFormClaim = async function (data){
             deskripsi,
             status,
             nominal_estimasi,
+            nominal_disetujui,
+            tgl_selesai,
             img_id_1,
             img_id_2,
             img_id_3,
@@ -177,7 +180,11 @@ exports.updateFormClaim = async function (data) {
         img_id_1 = '${data.img_id_1 || ''}',
         img_id_2 = '${data.img_id_2 || ''}',
         img_id_3 = '${data.img_id_3 || ''}',
-        img_id_4 = '${data.img_id_4 || ''}'
+        img_id_4 = '${data.img_id_4 || ''}',
+        status = '${data.status || ''}',
+        nominal_disetujui = '${data.nominal_disetujui || ''}',
+        tgl_selesai = '${data.tgl_selesai || ''}',
+        cruser = '${data.cruser || ''}'
       WHERE id_claim = '${data.id_claim}'
     `;
     await db.none(qUpdate);
@@ -198,7 +205,6 @@ exports.updateFormClaim = async function (data) {
   }
   return result;
 }
-
 
 exports.getKapalClaim = async function (data){
 let { id_kota } = data || {};
@@ -320,5 +326,78 @@ exports.getBongkaranClaim = async function (data){
   }
 };
 
+exports.addChatClaim = async function (data){
+  console.log("Input Chat Claim", data);
+  let result = { status: false, data: [], msg: "Unable to add chat." };
+  let qInsert = ` 
+    INSERT INTO tb_chat_claim (
+      id_claim,
+      sender,
+      chat,
+      img_id,
+      cruser
+    )
+    VALUES (
+      '${data.id_claim}',
+      '${data.sender}',
+      '${data.chat}',
+      '${data.img_id}',
+      '${data.cruser}'
+    )
+    RETURNING id_claim;
+  `;
+  await db
+    .any(qInsert)
+    .then(async (data) => {
+        if (data) {
+            result = {
+                status: true,
+                data: data,
+                msg: "OK"
+            };
+        }
+    })
+    .catch((err) => {
+      logger.logJobDesc(
+        `Error: jobDescModel / userLogin / qLogin: ${qInsert}, err: ${
+          err.message || err
+        }`
+      );
+    });
 
+    return result;
+}
 
+exports.getChatClaim = async function (data){
+  let result = { status: false, data: [], msg: "Unable to get chat." };
+  let qSelect = ` 
+    SELECT
+      id_claim,
+      chat,
+      sender,
+      img_id
+    FROM tb_chat_claim
+    WHERE id_claim = '${data.id_claim}'
+    ORDER BY id_claim ASC;
+  `;
+  await db
+    .any(qSelect)
+    .then(async (data) => {
+        if (data) {
+            result = {
+                status: true,
+                data: data,
+                msg: "OK"
+            };
+        }
+    })
+    .catch((err) => {
+      logger.logJobDesc(
+        `Error: jobDescModel / userLogin / qLogin: ${qSelect}, err: ${
+          err.message || err
+        }`
+      );
+    });
+
+    return result;
+}

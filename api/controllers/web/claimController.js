@@ -48,3 +48,12 @@ exports.getFormClaim = async (req, res) => {
   res.status(200).json(result);
 };
 
+exports.addChatClaim = async (req, res) => {
+  let result = await claimModel.addChatClaim(req.body);
+  res.status(200).json(result);
+};
+
+exports.getChatClaim = async (req, res) => {
+  let result = await claimModel.getChatClaim(req.body);
+  res.status(200).json(result);
+};

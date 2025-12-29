@@ -21,16 +21,18 @@ module.exports = function (app) {
   // User
   app.post("/api/job-desc/login", claimController.userLogin);
 
-  // Claim
+  // New Form Claim
   app.post("/api/claim/new-form-claim", claimController.newFormClaim);
   // Get Form Claim
   app.post("/api/claim/get-form-claim", claimController.getFormClaim);
   // Update Form Claim
   app.post("/api/claim/update-form-claim", claimController.updateFormClaim);
-
-
   // Get Nama Kapal
   app.post("/api/claim/get-kapal-claim", claimController.getKapalClaim);
   // Get Bongkaran
   app.post("/api/claim/get-bongkaran-claim", claimController.getBongkaranClaim);
+  // Add Chat Claim
+  app.post("/api/claim/add-chat-claim", claimController.addChatClaim);
+  // Get Chat Claim
+  app.post("/api/claim/get-chat-claim", claimController.getChatClaim);
 };
