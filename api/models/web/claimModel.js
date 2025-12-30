@@ -11,6 +11,22 @@ function delay(t, val) {
   });
 }
 
+async function insertLog(id_claim, notes, cruser, ip_address, user_agent) {
+  let qLog = `
+        insert into log_claim_container (id_claim, notes, cruser, ip_address, user_agent)
+        values ('${id_claim}', '${notes}', '${cruser}', '${ip_address}', '${user_agent}')
+    `;
+
+  db.none(qLog).catch((err) => {
+    logger.logJobDesc(
+      `Error: claimModel / insertLog / qLog: ${qLog}, err: ${
+        err.message || err
+      }`
+    );
+  });
+
+  return true;
+}
 
 // ==================== USER LOGIN ====================
 exports.userLogin = async function (
@@ -47,15 +63,14 @@ exports.userLogin = async function (
     .then(async (data) => {
       // if (data != null) {
       //   result = { status: true, data, msg: "OK" };
-       if (data) {
+      if (data) {
         result = {
           status: true,
           data: {
             user: data,
           },
-          msg: "Login successful."
+          msg: "Login successful.",
         };
-
       }
     })
     .catch((err) => {
@@ -69,7 +84,7 @@ exports.userLogin = async function (
   return result;
 };
 
-exports.newFormClaim = async function (data){
+exports.newFormClaim = async function (data) {
   console.log("data", data);
   let qInsert;
   let result = {
@@ -88,10 +103,10 @@ exports.newFormClaim = async function (data){
         '${data.tanggal_kejadian}', 
         '${data.penyebab}', 
         '0', 
-        '${data.img_id_1 || ''}', 
-        '${data.img_id_2 || ''}', 
-        '${data.img_id_3 || ''}', 
-        '${data.img_id_4 || ''}', 
+        '${data.img_id_1 || ""}', 
+        '${data.img_id_2 || ""}', 
+        '${data.img_id_3 || ""}', 
+        '${data.img_id_4 || ""}', 
         '${data.estimasi_nominal}',
         '${data.cruser}'
       )
@@ -102,10 +117,20 @@ exports.newFormClaim = async function (data){
       status: true,
       data: {
         id_claim: insertResult.id_claim,
-        cruser: data.cruser
+        cruser: data.cruser,
       },
       msg: "Claim added successfully.",
     };
+    let logNotes = qInsert.replace(/'/g, '"');
+
+    // Log
+    insertLog(
+      insertResult.id_claim,
+      logNotes,
+      data.cruser,
+      data.ip_address || "",
+      data.user_agent || ""
+    );
   } catch (error) {
     logger.logJobDesc(
       `Error: jobDescModel / userLogin / qLogin: ${qInsert}, err: ${
@@ -116,7 +141,7 @@ exports.newFormClaim = async function (data){
   return result;
 };
 
-exports.getFormClaim = async function (){
+exports.getFormClaim = async function () {
   let result = { status: false, data: [], msg: "No data found." };
   let qSelect = ` 
         SELECT 
@@ -139,13 +164,13 @@ exports.getFormClaim = async function (){
   await db
     .any(qSelect)
     .then(async (data) => {
-        if (data) {
-            result = {
-                status: true,
-                data: data,
-                msg: "OK"
-            };
-        }
+      if (data) {
+        result = {
+          status: true,
+          data: data,
+          msg: "OK",
+        };
+      }
     })
     .catch((err) => {
       logger.logJobDesc(
@@ -156,9 +181,10 @@ exports.getFormClaim = async function (){
     });
 
   return result;
-}
+};
 
 exports.updateFormClaim = async function (data) {
+  console.log("Input Update Claim", data);
   let qUpdate;
   let result = {
     status: false,
@@ -171,31 +197,62 @@ exports.updateFormClaim = async function (data) {
       return {
         status: false,
         data: [],
-        msg: "id_claim is required."
+        msg: "id_claim is required.",
       };
     }
-    qUpdate = `
-      UPDATE tb_container_claim 
-      SET 
-        img_id_1 = '${data.img_id_1 || ''}',
-        img_id_2 = '${data.img_id_2 || ''}',
-        img_id_3 = '${data.img_id_3 || ''}',
-        img_id_4 = '${data.img_id_4 || ''}',
-        status = '${data.status || ''}',
-        nominal_disetujui = '${data.nominal_disetujui || ''}',
-        tgl_selesai = '${data.tgl_selesai || ''}',
-        cruser = '${data.cruser || ''}'
-      WHERE id_claim = '${data.id_claim}'
-    `;
-    await db.none(qUpdate);
-    
-    result = {
-      status: true,
-      data: {
-        id_claim: data.id_claim
-      },
-      msg: "Claim updated successfully with image IDs.",
-    };
+    let updates = [];
+    if (data.img_id_1 !== undefined)
+      updates.push(`img_id_1 = '${data.img_id_1}'`);
+    if (data.img_id_2 !== undefined)
+      updates.push(`img_id_2 = '${data.img_id_2}'`);
+    if (data.img_id_3 !== undefined)
+      updates.push(`img_id_3 = '${data.img_id_3}'`);
+    if (data.img_id_4 !== undefined)
+      updates.push(`img_id_4 = '${data.img_id_4}'`);
+    if (data.status !== undefined) updates.push(`status = '${data.status}'`);
+
+    // For numeric/date fields, ensure we don't update with empty string
+    if (data.nominal_disetujui !== undefined && data.nominal_disetujui !== "") {
+      updates.push(`nominal_disetujui = '${data.nominal_disetujui}'`);
+    }
+    if (data.tgl_selesai !== undefined && data.tgl_selesai !== "") {
+      updates.push(`tgl_selesai = '${data.tgl_selesai}'`);
+    }
+    if (data.cruser !== undefined) updates.push(`cruser = '${data.cruser}'`);
+
+    if (updates.length > 0) {
+      qUpdate = `
+        UPDATE tb_container_claim 
+        SET ${updates.join(", ")}
+        WHERE id_claim = '${data.id_claim}'
+      `;
+      await db.none(qUpdate);
+
+      result = {
+        status: true,
+        data: {
+          id_claim: data.id_claim,
+        },
+        msg: "Claim updated successfully.",
+      };
+
+      let logNotes = qUpdate.replace(/'/g, '"');
+
+      // Log
+      insertLog(
+        data.id_claim,
+        logNotes,
+        data.cruser,
+        data.ip_address || "",
+        data.user_agent || ""
+      );
+    } else {
+      result = {
+        status: true,
+        data: [],
+        msg: "No changes to update.",
+      };
+    }
   } catch (error) {
     logger.logJobDesc(
       `Error: claimModel / updateFormClaim / qUpdate: ${qUpdate}, err: ${
@@ -204,13 +261,13 @@ exports.updateFormClaim = async function (data) {
     );
   }
   return result;
-}
+};
 
-exports.getKapalClaim = async function (data){
-let { id_kota } = data || {};
-if (!id_kota) id_kota = 'null'; 
-let result = { status: false, data: [], msg: "Invalid username / password." },
-  qKapalClaim = ` 
+exports.getKapalClaim = async function (data) {
+  let { id_kota } = data || {};
+  if (!id_kota) id_kota = "null";
+  let result = { status: false, data: [], msg: "Invalid username / password." },
+    qKapalClaim = ` 
           SELECT	
               k.nama_kapal,
               "getVoyNumber"(v.kode_voyage) AS voy_no,
@@ -234,16 +291,16 @@ let result = { status: false, data: [], msg: "Invalid username / password." },
               COALESCE(v.ta, v.td) DESC;
       `;
 
-await db
+  await db
     .any(qKapalClaim)
     .then(async (data) => {
-        if (data) {
-            result = {
-                status: true,
-                data: data, // Changed from { user: data }
-                msg: "OK"   // Changed from "Login successful."
-            };
-        }
+      if (data) {
+        result = {
+          status: true,
+          data: data, // Changed from { user: data }
+          msg: "OK", // Changed from "Login successful."
+        };
+      }
     })
     .catch((err) => {
       logger.logJobDesc(
@@ -256,77 +313,87 @@ await db
   return result;
 };
 
-exports.getBongkaranClaim = async function (data){
+exports.getBongkaranClaim = async function (data) {
   let { kode_voyage, kategori } = data || {};
-  
-  if (!kode_voyage) kode_voyage = 'null';
+
+  if (!kode_voyage) kode_voyage = "null";
   //BONGKARAN
-  if (kategori == 'Bongkaran') {
-    let result = { status: false, data: [], msg: "Invalid username / password." },
-    qBongkaranClaim = ` 
-          SELECT 
-            nobl,
-            kode_do,
-            kode_kontainer
-          FROM dokontainer
-          WHERE kode_voyage = '${kode_voyage}'
+  if (kategori == "Bongkaran") {
+    let result = {
+        status: false,
+        data: [],
+        msg: "Invalid username / password.",
+      },
+      qBongkaranClaim = ` 
+          select 
+            dk.nobl,
+            dk.kode_do,
+            dk.kode_kontainer
+          from dokontainer dk
+          inner join kontainer ko on ko.kode = dk.kode_kontainer and ko.kode_milik = 'COC'
+          where kode_voyage = '${kode_voyage}'
     `;
     await db
-    .any(qBongkaranClaim)
-    .then(async (data) => {
+      .any(qBongkaranClaim)
+      .then(async (data) => {
         if (data) {
-            result = {
-                status: true,
-                data: data, // Changed from { user: data }
-                msg: "OK"   // Changed from "Login successful."
-            };
+          result = {
+            status: true,
+            data: data, // Changed from { user: data }
+            msg: "OK", // Changed from "Login successful."
+          };
         }
-    })
-    .catch((err) => {
-      logger.logJobDesc(
-        `Error: jobDescModel / userLogin / qLogin: ${qBongkaranClaim}, err: ${
-          err.message || err
-        }`
-      );
-    });
+      })
+      .catch((err) => {
+        logger.logJobDesc(
+          `Error: jobDescModel / userLogin / qLogin: ${qBongkaranClaim}, err: ${
+            err.message || err
+          }`
+        );
+      });
 
     return result;
-  }
-  else{
+  } else {
     //MUATAN
-    let result = { status: false, data: [], msg: "Invalid username / password." },
-    qBongkaranClaim = ` 
-          SELECT 
-            kode_kontainer,
-            kode_ref,
-            urutan
-          FROM daftarmuat
-          WHERE kode_voyage = '${kode_voyage}'
+    let result = {
+        status: false,
+        data: [],
+        msg: "Invalid username / password.",
+      },
+      qBongkaranClaim = ` 
+          select
+            dm.kode_kontainer,
+            dm.kode_ref,
+            dm.urutan
+          from daftarmuat dm
+          inner join kontainer ko on ko.kode = dm.kode_kontainer and ko.kode_milik = 'COC'
+          where 
+            dm.kode_voyage = '${kode_voyage}'
     `;
     await db
-    .any(qBongkaranClaim)
-    .then(async (data) => {
+      .any(qBongkaranClaim)
+      .then(async (data) => {
         if (data) {
-            result = {
-                status: true,
-                data: data, // Changed from { user: data }
-                msg: "OK"   // Changed from "Login successful."
-            };
+          result = {
+            status: true,
+            data: data, // Changed from { user: data }
+            msg: "OK", // Changed from "Login successful."
+          };
         }
-    })
-    .catch((err) => {
-      logger.logJobDesc(
-        `Error: jobDescModel / userLogin / qLogin: ${qBongkaranClaim}, err: ${
-          err.message || err
-        }`
-      );
-    });
+      })
+      .catch((err) => {
+        logger.logJobDesc(
+          `Error: jobDescModel / userLogin / qLogin: ${qBongkaranClaim}, err: ${
+            err.message || err
+          }`
+        );
+      });
 
     return result;
   }
 };
 
-exports.addChatClaim = async function (data){
+exports.addChatClaim = async function (data) {
   console.log("Input Chat Claim", data);
   let result = { status: false, data: [], msg: "Unable to add chat." };
   let qInsert = ` 
@@ -348,14 +415,41 @@ exports.addChatClaim = async function (data){
   `;
   await db
     .any(qInsert)
-    .then(async (data) => {
-        if (data) {
-            result = {
-                status: true,
-                data: data,
-                msg: "OK"
-            };
+    .then(async (queryResult) => {
+      if (queryResult) {
+        result = {
+          status: true,
+          data: queryResult,
+          msg: "OK",
+        };
+
+        let logNotes = qInsert.replace(/'/g, '"');
+
+        // Log
+        insertLog(
+          data.id_claim,
+          logNotes,
+          data.cruser,
+          data.ip_address || "",
+          data.user_agent || ""
+        );
+
+        // Update status if provided
+        if (
+          data.status !== undefined &&
+          data.status !== null &&
+          data.status !== ""
+        ) {
+          console.log("Updating status from chat:", data.status);
+          await exports.updateFormClaim({
+            id_claim: data.id_claim,
+            status: data.status,
+            cruser: data.cruser,
+            ip_address: data.ip_address,
+            user_agent: data.user_agent,
+          });
         }
+      }
     })
     .catch((err) => {
       logger.logJobDesc(
@@ -365,10 +459,10 @@ exports.addChatClaim = async function (data){
       );
     });
 
-    return result;
-}
+  return result;
+};
 
-exports.getChatClaim = async function (data){
+exports.getChatClaim = async function (data) {
   let result = { status: false, data: [], msg: "Unable to get chat." };
   let qSelect = ` 
     SELECT
@@ -383,13 +477,13 @@ exports.getChatClaim = async function (data){
   await db
     .any(qSelect)
     .then(async (data) => {
-        if (data) {
-            result = {
-                status: true,
-                data: data,
-                msg: "OK"
-            };
-        }
+      if (data) {
+        result = {
+          status: true,
+          data: data,
+          msg: "OK",
+        };
+      }
     })
     .catch((err) => {
       logger.logJobDesc(
@@ -399,5 +493,5 @@ exports.getChatClaim = async function (data){
       );
     });
 
-    return result;
-}
+  return result;
+};

@@ -1,0 +1,65 @@
+2025-12-30 13:26:49 - Error: claimModel / updateFormClaim / qUpdate: 
+      UPDATE tb_container_claim 
+      SET 
+        img_id_1 = '',
+        img_id_2 = '',
+        img_id_3 = '',
+        img_id_4 = '',
+        status = '1',
+        nominal_disetujui = '0',
+        tgl_selesai = '',
+        cruser = 'AWISNU'
+      WHERE id_claim = 'CC-25-000033'
+    , err: invalid input syntax for type timestamp: ""
+2025-12-30 13:45:59 - Error: claimModel / updateFormClaim / qUpdate: 
+      UPDATE tb_container_claim 
+      SET 
+        img_id_1 = '',
+        img_id_2 = '',
+        img_id_3 = '',
+        img_id_4 = '',
+        status = '1',
+        nominal_disetujui = '',
+        tgl_selesai = '',
+        cruser = 'AWISNU'
+      WHERE id_claim = 'CC-25-000033'
+    , err: invalid input syntax for type integer: ""
+2025-12-30 13:49:32 - Error: claimModel / updateFormClaim / qUpdate: 
+      UPDATE tb_container_claim 
+      SET 
+        img_id_1 = '',
+        img_id_2 = '',
+        img_id_3 = '',
+        img_id_4 = '',
+        status = '1',
+        nominal_disetujui = '',
+        tgl_selesai = '',
+        cruser = 'AWISNU'
+      WHERE id_claim = 'CC-25-000033'
+    , err: invalid input syntax for type integer: ""
+2025-12-30 13:52:00 - Error: claimModel / updateFormClaim / qUpdate: 
+      UPDATE tb_container_claim 
+      SET 
+        img_id_1 = '',
+        img_id_2 = '',
+        img_id_3 = '',
+        img_id_4 = '',
+        status = '1',
+        nominal_disetujui = '',
+        tgl_selesai = '',
+        cruser = 'AWISNU'
+      WHERE id_claim = 'CC-25-000033'
+    , err: invalid input syntax for type integer: ""
+2025-12-30 13:53:55 - Error: claimModel / updateFormClaim / qUpdate: 
+      UPDATE tb_container_claim 
+      SET 
+        img_id_1 = '',
+        img_id_2 = '',
+        img_id_3 = '',
+        img_id_4 = '',
+        status = '1',
+        nominal_disetujui = '0',
+        tgl_selesai = '',
+        cruser = 'AWISNU'
+      WHERE id_claim = 'CC-25-000033'
+    , err: invalid input syntax for type timestamp: ""
