@@ -1,4 +1,4 @@
-const claimModel = require("../../models/web/claimModel");
+const claimModel = require("../../models/web/claimContainerModel");
 
 exports.getRun = (req, res) => {
   res.status(200);
@@ -39,7 +39,7 @@ exports.getKapalClaim = async (req, res) => {
 
 exports.getBongkaranClaim = async (req, res) => {
   let result = await claimModel.getBongkaranClaim(req.body);
-  
+
   res.status(200).json(result);
 };
 

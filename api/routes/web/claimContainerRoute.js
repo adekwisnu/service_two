@@ -1,5 +1,5 @@
 module.exports = function (app) {
-  const claimController = require("../../controllers/web/claimController");
+  const claimController = require("../../controllers/web/claimContainerController");
   const multer = require("multer");
   const path = require("path");
 

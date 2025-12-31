@@ -85,7 +85,6 @@ exports.userLogin = async function (
 };
 
 exports.newFormClaim = async function (data) {
-  console.log("data", data);
   let qInsert;
   let result = {
     status: false,
@@ -184,7 +183,6 @@ exports.getFormClaim = async function () {
 };
 
 exports.updateFormClaim = async function (data) {
-  console.log("Input Update Claim", data);
   let qUpdate;
   let result = {
     status: false,
@@ -192,7 +190,6 @@ exports.updateFormClaim = async function (data) {
     msg: "Unable to update Claim.",
   };
   try {
-    // Validasi id_claim
     if (!data.id_claim) {
       return {
         status: false,
@@ -211,7 +208,6 @@ exports.updateFormClaim = async function (data) {
       updates.push(`img_id_4 = '${data.img_id_4}'`);
     if (data.status !== undefined) updates.push(`status = '${data.status}'`);
 
-    // For numeric/date fields, ensure we don't update with empty string
     if (data.nominal_disetujui !== undefined && data.nominal_disetujui !== "") {
       updates.push(`nominal_disetujui = '${data.nominal_disetujui}'`);
     }
@@ -297,8 +293,8 @@ exports.getKapalClaim = async function (data) {
       if (data) {
         result = {
           status: true,
-          data: data, // Changed from { user: data }
-          msg: "OK", // Changed from "Login successful."
+          data: data,
+          msg: "OK",
         };
       }
     })
@@ -315,7 +311,6 @@ exports.getKapalClaim = async function (data) {
 
 exports.getBongkaranClaim = async function (data) {
   let { kode_voyage, kategori } = data || {};
-
   if (!kode_voyage) kode_voyage = "null";
   //BONGKARAN
   if (kategori == "Bongkaran") {
@@ -339,8 +334,8 @@ exports.getBongkaranClaim = async function (data) {
         if (data) {
           result = {
             status: true,
-            data: data, // Changed from { user: data }
-            msg: "OK", // Changed from "Login successful."
+            data: data,
+            msg: "OK",
           };
         }
       })
@@ -376,8 +371,8 @@ exports.getBongkaranClaim = async function (data) {
         if (data) {
           result = {
             status: true,
-            data: data, // Changed from { user: data }
-            msg: "OK", // Changed from "Login successful."
+            data: data,
+            msg: "OK",
           };
         }
       })
@@ -394,7 +389,6 @@ exports.getBongkaranClaim = async function (data) {
 };
 
 exports.addChatClaim = async function (data) {
-  console.log("Input Chat Claim", data);
   let result = { status: false, data: [], msg: "Unable to add chat." };
   let qInsert = ` 
     INSERT INTO tb_chat_claim (
@@ -434,13 +428,11 @@ exports.addChatClaim = async function (data) {
           data.user_agent || ""
         );
 
-        // Update status if provided
         if (
           data.status !== undefined &&
           data.status !== null &&
           data.status !== ""
         ) {
-          console.log("Updating status from chat:", data.status);
           await exports.updateFormClaim({
             id_claim: data.id_claim,
             status: data.status,
