@@ -234,6 +234,7 @@ exports.updateFormClaim = async function (data) {
     let updates = [];
     const values = {
       id_claim: data.id_claim,
+      cruser: data.cruser,
     };
 
     if (data.img_id_1 !== undefined) {
@@ -282,6 +283,7 @@ exports.updateFormClaim = async function (data) {
         status: true,
         data: {
           id_claim: data.id_claim,
+          cruser: data.cruser,
         },
         msg: "Claim updated successfully.",
       };
